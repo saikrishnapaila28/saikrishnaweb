@@ -1,45 +1,32 @@
-import CinematicBackground from "@/components/CinematicBackground";
-import SynthSparkles from "@/components/SynthSparkles";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
-import Creative from "@/components/Creative";
-import ResumeSection from "@/components/ResumeSection";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import LoadingScreen from "@/components/LoadingScreen";
 import { ResumeProvider } from "@/components/ResumeContext";
 
 export default function Home() {
   return (
     <ResumeProvider>
-      <main className="min-h-screen relative overflow-hidden text-paper-50 bg-botanica-950">
-        {/* Premium Cinematic Splash / Loading Screen */}
-        <LoadingScreen />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-        {/* Synth Botanical Atrium Background Photograph */}
-        <CinematicBackground />
+      <Navbar />
 
-        {/* Atmospheric Synth Botanical Spores / Pollen Particle Layer */}
-        <SynthSparkles />
-
-        {/* Floating Glass Navigation Pill Header */}
-        <Navbar />
-
-        {/* Main 3D Architectural Glass Portfolio Sections */}
+      <main id="main-content" className="min-h-dvh relative text-ink bg-paper">
         <Hero />
-        <About />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
-        <Creative />
-        <ResumeSection />
+        <About />
         <Contact />
-        <Footer />
       </main>
+
+      <Footer />
     </ResumeProvider>
   );
 }

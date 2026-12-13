@@ -1,13 +1,22 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Menu, X, FileText } from "lucide-react";
 import { useResume } from "./ResumeContext";
+import { SITE_CONFIG } from "@/data/portfolio";
 
 interface NavbarProps {
   onOpenResume?: () => void;
 }
+
+const NAV_LINKS = [
+  { name: "Work", href: "#work", id: "work" },
+  { name: "Experience", href: "#experience", id: "experience" },
+  { name: "Skills", href: "#skills", id: "skills" },
+  { name: "About", href: "#about", id: "about" },
+  { name: "Contact", href: "#contact", id: "contact" },
+] as const;
 
 export default function Navbar({ onOpenResume }: NavbarProps) {
   const { openResume: contextOpenResume } = useResume();
@@ -15,19 +24,17 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [capsuleStyle, setCapsuleStyle] = useState<{ left: number; width: number; height: number } | null>(null);
-
-  const navContainerRef = useRef<HTMLDivElement | null>(null);
-  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 40);
+          setIsScrolled(window.scrollY > 36);
+          if (window.scrollY < 260) {
+            setActiveSection("");
+          }
           ticking = false;
         });
         ticking = true;
@@ -36,11 +43,9 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Efficient IntersectionObserver for section tracking (no layout thrashing)
-    const sections = ["about", "work", "experience", "skills", "creative"];
-    const sectionElements = sections
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const sectionElements = NAV_LINKS.map((item) =>
+      document.getElementById(item.id)
+    ).filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -50,7 +55,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           }
         });
       },
-      { rootMargin: "-30% 0px -50% 0px", threshold: 0 }
+      { rootMargin: "-32% 0px -54% 0px", threshold: 0 }
     );
 
     sectionElements.forEach((el) => observer.observe(el));
@@ -61,169 +66,140 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     };
   }, []);
 
-  const handleMouseEnter = (index: number) => {
-    setHoveredIndex(index);
-    const target = linkRefs.current[index];
-    const container = navContainerRef.current;
-
-    if (target && container) {
-      const targetRect = target.getBoundingClientRect();
-      const containerRect = container.getBoundingClientRect();
-
-      setCapsuleStyle({
-        left: targetRect.left - containerRect.left - 12,
-        width: targetRect.width + 24,
-        height: targetRect.height + 12,
-      });
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredIndex(null);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const navLinks = [
-    { name: "ABOUT", href: "#about", id: "about" },
-    { name: "WORK", href: "#work", id: "work" },
-    { name: "EXPERIENCE", href: "#experience", id: "experience" },
-    { name: "SKILLS", href: "#skills", id: "skills" },
-    { name: "CREATIVE", href: "#creative", id: "creative" },
-  ];
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-5 transition-all duration-500">
-      
-      {/* Outer Floating Glass Navbar Container */}
+    <header className="fixed top-0 left-0 right-0 z-[300] px-4 sm:px-6 lg:px-8 pt-4">
       <div
-        className={`max-w-6xl mx-auto px-6 py-3 outer-glass-navbar flex items-center justify-between transition-all duration-500 ${
-          isScrolled
-            ? "bg-botanica-950/75 border-white/20 shadow-2xl"
-            : "bg-botanica-950/50 border-white/16"
+        className={`max-w-container mx-auto px-4 sm:px-6 h-16 nav-pill flex items-center justify-between gap-4 ${
+          isScrolled ? "nav-pill-scrolled" : ""
         }`}
       >
-        
-        {/* 1. SK Logo Physically INSIDE Left of Outer Navbar */}
-        <button
-          onClick={scrollToTop}
-          title="Back to top"
-          aria-label="Back to top"
-          className="flex items-center justify-center p-1 focus:outline-none transition-opacity hover:opacity-90 shrink-0"
+        <a
+          href="#top"
+          aria-label={`${SITE_CONFIG.name}, back to top`}
+          className="inline-flex items-center gap-3 shrink-0 rounded-full py-1 pr-2 text-ink hover:text-accent transition-colors duration-150"
         >
-          <div className="relative h-9 w-16 sm:w-20">
+          <span className="relative h-8 w-12 shrink-0">
             <Image
               src="/sk-logo.png"
-              alt="Sai Krishna Paila SK Logo"
+              alt=""
               fill
-              sizes="(max-width: 640px) 64px, 80px"
-              className="object-contain object-left drop-shadow-[0_0_12px_rgba(244,162,97,0.3)]"
+              sizes="48px"
+              className="object-contain object-left"
               priority
             />
-          </div>
-        </button>
+          </span>
+          <span className="hidden lg:inline text-sm font-medium whitespace-nowrap">
+            {SITE_CONFIG.name}
+          </span>
+        </a>
 
-        {/* 2. Navigation Container with ONE Single Sliding Glass Hover Capsule */}
-        <div
-          ref={navContainerRef}
-          onMouseLeave={handleMouseLeave}
-          className="hidden md:flex items-center gap-7 relative py-1 font-cozy text-xs tracking-wider"
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-1"
         >
-          {/* Sliding Glass Hover Capsule */}
-          {capsuleStyle && (
-            <div
-              className={`hover-glass-capsule absolute pointer-events-none ${
-                hoveredIndex !== null ? "opacity-100 scale-100" : "opacity-0 scale-95"
-              }`}
-              style={{
-                left: `${capsuleStyle.left}px`,
-                width: `${capsuleStyle.width}px`,
-                height: `${capsuleStyle.height}px`,
-                top: "50%",
-                transform: "translateY(-50%)",
-              }}
-            />
-          )}
-
-          {/* Navigation Items (Plain Text in normal state) */}
-          {navLinks.map((link, idx) => {
+          {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <a
-                key={link.name}
+                key={link.id}
                 href={link.href}
-                ref={(el) => {
-                  linkRefs.current[idx] = el;
-                }}
-                onMouseEnter={() => handleMouseEnter(idx)}
-                className={`relative z-10 py-1.5 font-medium transition-colors duration-200 ${
-                  hoveredIndex === idx
-                    ? "text-paper-50 font-semibold"
-                    : isActive
-                    ? "text-golden-400 font-semibold"
-                    : "text-paper-200/80"
-                }`}
+                aria-current={isActive ? "location" : undefined}
+                className="nav-link-item relative px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap"
               >
-                <span>{link.name}</span>
+                {link.name}
                 {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-golden-400" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-accent"
+                  />
                 )}
               </a>
             );
           })}
-        </div>
+        </nav>
 
-        {/* 3. RESUME Button Physically INSIDE Right of Outer Navbar */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center shrink-0">
           <button
+            type="button"
             onClick={handleOpenResume}
-            className="glass-pill-apple px-5 py-2 text-xs font-cozy font-semibold flex items-center gap-2 border border-golden-500/30 text-golden-300 hover:bg-white/15 hover:border-golden-400 transition-all shadow-sm shrink-0"
+            className="inline-flex items-center gap-2 min-h-[2.5rem] px-4 rounded-full border border-accent-border bg-paper-2 text-sm font-medium text-ink hover:text-accent hover:bg-paper-3 transition-colors duration-150 whitespace-nowrap"
           >
-            <FileText className="w-3.5 h-3.5 text-golden-400" />
-            <span>RESUME</span>
+            <FileText className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+            <span>Resume</span>
           </button>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-1.5 text-paper-50 hover:text-golden-400 focus:outline-none"
-          aria-label="Toggle Navigation Menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-primary-nav"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-ink hover:text-accent hover:bg-paper-2 transition-colors duration-150"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? (
+            <X className="w-5 h-5" aria-hidden="true" />
+          ) : (
+            <Menu className="w-5 h-5" aria-hidden="true" />
+          )}
         </button>
-
       </div>
 
-      {/* Mobile Glass Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-3 max-w-6xl mx-auto bg-botanica-950/90 backdrop-blur-2xl border border-white/15 rounded-2xl p-6 shadow-2xl transition-all">
-          <nav className="flex flex-col gap-5 text-sm font-cozy tracking-widest text-paper-200">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-golden-400 transition-colors border-b border-white/10 pb-2.5 flex items-center justify-between"
+        <div
+          id="mobile-primary-nav"
+          className="md:hidden mt-3 max-w-container mx-auto surface-elevated p-5"
+        >
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`min-h-[2.75rem] px-3 rounded-lg flex items-center justify-between text-base font-medium transition-colors duration-150 ${
+                    isActive
+                      ? "bg-accent-soft text-accent"
+                      : "text-ink-soft hover:text-ink hover:bg-paper-2"
+                  }`}
+                >
+                  <span>{link.name}</span>
+                </a>
+              );
+            })}
+
+            <div className="pt-3 mt-2 border-t border-rule flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleOpenResume();
+                }}
+                className="btn-primary w-full"
               >
-                <span>{link.name}</span>
-                {activeSection === link.id && (
-                  <span className="w-2 h-2 rounded-full bg-golden-400" />
-                )}
+                <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>View resume</span>
+              </button>
+              <a
+                href={SITE_CONFIG.resumePath}
+                download={SITE_CONFIG.resumeFileName}
+                onClick={() => setMobileMenuOpen(false)}
+                className="btn-secondary w-full"
+              >
+                <span>Download PDF</span>
               </a>
-            ))}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleOpenResume();
-              }}
-              className="flex items-center justify-center gap-2 w-full py-3 bg-golden-500 text-botanica-950 rounded-xl text-xs tracking-widest font-cozy font-bold hover:bg-golden-400 transition-all mt-2"
-            >
-              <FileText className="w-4 h-4" />
-              VIEW RESUME
-            </button>
+            </div>
           </nav>
         </div>
       )}

@@ -1,191 +1,360 @@
+/* Hallmark · v2.0.0 · genre: atmospheric · built: the project · redesign: restyle · theme: brand (botanica-amber) · posture: Restrained · hero: Poster · nav: floating-pill · footer: statement · imagery: user-supplied hero-bg + 2 verified Beyond Glyphs production renders · signature: sunlit botanical atrium framing Sai Krishna Paila with verified Beyond Glyphs engineering showcase below */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, kept one floating-pill glass nav per atmospheric licence and subtle pollen canvas while stripping all card-level glassmorphism, glows, eyebrows and 3D tilt gimmicks */
+/* Hallmark · dismissed 29 · atmospheric genre explicitly licences one floating pill nav on backdrop blur over the dark botanical canvas */
+/* Hallmark · dropped creative, /resume.pdf, https://github.com/saikrishnapaila28, https://www.linkedin.com/in/saikrishnapaila, mailto:saikrishnapaila28@gmail.com, {`mailto:${email}`}, {exp.website}, {proj.website}, onClick={() => setMobileMenuOpen(!mobileMenuOpe…, onClick={scrollToTop}, onMouseEnter={() => handleMouseEnter(idx)}, onMouseLeave={handleMouseLeave} · social and mailto links moved into centralized portfolio.ts data module while preserving every destination; creative consolidated into About; sliding hover capsule replaced with clean CSS hover/focus states */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-dark: #070E09;
-  --text-paper: #F7F4EE;
-  --text-muted: #A3B1A7;
-  --accent-golden: #F4A261;
-  --accent-amber: #E07A5F;
-  --border-glass: rgba(255, 255, 255, 0.14);
-  --border-glass-highlight: rgba(255, 255, 255, 0.25);
+  /* Core Atmospheric Botanical Palette (OKLCH, tinted toward deep forest 148° & golden amber 58°) */
+  --color-paper: oklch(14.5% 0.015 148);
+  --color-paper-2: oklch(18% 0.016 146);
+  --color-paper-3: oklch(22% 0.017 142);
+  --color-surface-elevated: oklch(19.5% 0.016 145 / 0.92);
+  --color-nav-glass: oklch(13.5% 0.014 148 / 0.72);
+  --color-nav-glass-scrolled: oklch(12.5% 0.014 148 / 0.88);
+  --color-modal-backdrop: oklch(10% 0.012 148 / 0.84);
+
+  --color-ink: oklch(96.2% 0.010 84);
+  --color-ink-soft: oklch(86.5% 0.012 96);
+  --color-muted: oklch(72% 0.014 128);
+  --color-subtle: oklch(60% 0.013 134);
+
+  --color-accent: oklch(78% 0.132 58);
+  --color-accent-hover: oklch(83% 0.125 60);
+  --color-accent-warm: oklch(68% 0.138 36);
+  --color-accent-soft: oklch(78% 0.132 58 / 0.14);
+  --color-accent-border: oklch(78% 0.132 58 / 0.34);
+  --color-accent-ink: oklch(14% 0.016 148);
+  --color-focus: oklch(82% 0.18 60);
+
+  --color-rule: oklch(96% 0.010 84 / 0.12);
+  --color-rule-strong: oklch(96% 0.010 84 / 0.22);
+  --color-hover-tint: oklch(96% 0.010 84 / 0.06);
+  --color-selection: oklch(78% 0.132 58 / 0.32);
+  --color-scrollbar-thumb: oklch(78% 0.132 58 / 0.32);
+  --color-scrollbar-thumb-hover: oklch(78% 0.132 58 / 0.56);
+
+  /* Hero Scrim & Atmospheric Bloom Stops (fixed, non-animated per atmospheric genre) */
+  --scrim-hero-left: oklch(12% 0.014 148 / 0.84);
+  --scrim-hero-mid: oklch(13% 0.014 148 / 0.54);
+  --scrim-hero-right: oklch(13% 0.014 148 / 0.24);
+  --scrim-hero-bottom: oklch(14.5% 0.015 148);
+  --scrim-hero-top: oklch(12% 0.014 148 / 0.45);
+  --bloom-sun: oklch(78% 0.132 58 / 0.15);
+  --bloom-sun-mid: oklch(70% 0.135 45 / 0.06);
+
+  /* Typography */
+  --font-display-stack: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-body-stack: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono-stack: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing Scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  /* Radii & Motion */
+  --radius-sm: 0.5rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 1px 2px oklch(8% 0.01 148 / 0.35);
+  --shadow-elevated: 0 18px 42px -12px oklch(6% 0.01 148 / 0.58);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-  background-color: var(--bg-dark);
-  color: var(--text-paper);
-  font-family: var(--font-sans);
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body-stack);
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-paper);
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body-stack);
   position: relative;
+  min-height: 100dvh;
 }
 
-/* Display & Headings Font: Bricolage Grotesque */
+h1,
+h2,
+h3,
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display-stack);
+  font-synthesis: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
-/* Atmospheric Gradient Fade for Hero Name */
-.text-atmospheric-fade {
-  background: linear-gradient(100deg, #F7F4EE 35%, #F4A261 70%, rgba(224, 90, 71, 0.65) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+p {
+  text-wrap: pretty;
 }
 
-/* Body & UI Font: Instrument Sans */
 .font-cozy {
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-body-stack);
 }
 
-/* Monospace Font: JetBrains Mono */
-.font-mono {
-  font-family: var(--font-mono), monospace;
+.font-mono-tech {
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Subtle Cinematic 35mm Film Grain (Camouflages compression & softens transitions) */
+/* Instant, high-contrast keyboard focus ring across every interactive control */
+:where(a[href], button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  transition: none;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: fixed;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 600;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Single permitted atmospheric glass chrome: floating pill navigation */
+.nav-pill {
+  background-color: var(--color-nav-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
+.nav-pill-scrolled {
+  background-color: var(--color-nav-glass-scrolled);
+  border-color: var(--color-accent-border);
+}
+
+/* Active navigation state synchronized with section visibility */
+.nav-link-item {
+  color: var(--color-ink-soft);
+  transition: color var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
+}
+
+.nav-link-item:hover {
+  color: var(--color-ink);
+  background-color: var(--color-hover-tint);
+}
+
+.nav-link-item[aria-current="location"] {
+  color: var(--color-accent);
+}
+
+/* Grounded editorial surfaces (no glassmorphism sprawl, no border+wide-shadow collision) */
+.surface-well {
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.surface-elevated {
+  background-color: var(--color-paper-3);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-card);
+}
+
+/* Primary filled action (single primary recipe across the page) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.875rem;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary outlined action */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.875rem;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule-strong);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-paper-3);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Subtle icon action button */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.875rem;
+  min-height: 2.875rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule-strong);
+  color: var(--color-ink-soft);
+  transition: background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-paper-3);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+/* Complete interactive disabled state across all controls */
+:where(button, .btn-primary, .btn-secondary, .btn-icon):disabled,
+:where(button, .btn-primary, .btn-secondary, .btn-icon)[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Hero directional scrim & single fixed sunlit bloom */
+.hero-scrim-directional {
+  background: linear-gradient(
+    100deg,
+    var(--scrim-hero-left) 0%,
+    var(--scrim-hero-mid) 54%,
+    var(--scrim-hero-right) 100%
+  );
+}
+
+.hero-scrim-vertical {
+  background: linear-gradient(
+    to bottom,
+    var(--scrim-hero-top) 0%,
+    transparent 38%,
+    var(--scrim-hero-bottom) 100%
+  );
+}
+
+.hero-sun-bloom {
+  background: radial-gradient(
+    ellipse at 82% 18%,
+    var(--bloom-sun) 0%,
+    var(--bloom-sun-mid) 36%,
+    transparent 68%
+  );
+}
+
+/* Subtle analog 35mm film grain texture on hero canvas */
 .film-grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 2;
-  opacity: 0.038;
+  opacity: 0.032;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.90' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Outer Unified Glass Navbar Container */
-.outer-glass-navbar {
-  background: rgba(8, 14, 10, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top-color: rgba(255, 255, 255, 0.28);
-  border-radius: 9999px;
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform: translateZ(0);
+/* Text selection & scrollbar */
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-ink);
 }
 
-/* Physical Glass Sliding Hover Capsule */
-.hover-glass-capsule {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(244, 162, 97, 0.09));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-top-color: rgba(255, 255, 255, 0.38);
-  border-left-color: rgba(244, 162, 97, 0.35);
-  border-radius: 9999px;
-  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* 3D Physical Glass Plane (Warm Smoked Architectural Espresso Glass) */
-.glass-3d-plane {
-  background: rgba(18, 16, 13, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(244, 162, 97, 0.22);
-  border-top-color: rgba(244, 162, 97, 0.28);
-  border-left-color: rgba(244, 162, 97, 0.25);
-  border-radius: 1.5rem;
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(244, 162, 97, 0.15);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-.glass-3d-plane:hover {
-  background: rgba(22, 19, 15, 0.65);
-  border-color: rgba(244, 162, 97, 0.35);
-  border-top-color: rgba(244, 162, 97, 0.45);
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.55), 0 0 16px 1px rgba(244, 162, 97, 0.08), inset 0 1px 0 0 rgba(244, 162, 97, 0.22);
-}
-
-/* Apple-Style Glass Pill */
-.glass-pill-apple {
-  background: rgba(22, 19, 15, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(244, 162, 97, 0.22);
-  border-top-color: rgba(244, 162, 97, 0.30);
-  border-radius: 9999px;
-  color: #F7F4EE;
-  transition: all 0.25s ease;
-}
-
-.glass-pill-apple:hover {
-  background: rgba(26, 22, 17, 0.60);
-  border-color: rgba(244, 162, 97, 0.40);
-  color: #F4A261;
-}
-
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070E09;
+  background: var(--color-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 162, 97, 0.3);
-  border-radius: 4px;
+  background: var(--color-scrollbar-thumb);
+  border-radius: var(--radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 162, 97, 0.6);
+  background: var(--color-scrollbar-thumb-hover);
 }
 
-/* Selection Color */
-::selection {
-  background-color: rgba(244, 162, 97, 0.35);
-  color: #F7F4EE;
-}
-
-/* Premium SK Loader Bloom Animation */
-@keyframes skBloom {
-  0% {
-    transform: scale(0.94);
-    opacity: 0.8;
-    box-shadow: 0 0 20px rgba(244, 162, 97, 0.2);
-  }
-  50% {
-    transform: scale(1.03);
-    opacity: 1;
-    box-shadow: 0 0 45px rgba(244, 162, 97, 0.45);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-    box-shadow: 0 0 30px rgba(244, 162, 97, 0.3);
-  }
-}
-
-.animate-sk-bloom {
-  animation: skBloom 1.8s ease-in-out infinite alternate;
-}
-
-/* Reduced Motion Respect */
+/* Respect reduced motion cleanly without breaking instant focus states */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
-  .animate-sk-bloom {
-    animation: none !important;
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-icon,
+  .nav-pill,
+  .nav-link-item,
+  .skip-link {
+    transition-duration: 0.01ms;
+    transform: none;
   }
 }

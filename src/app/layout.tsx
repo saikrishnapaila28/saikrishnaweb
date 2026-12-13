@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
+import { SITE_CONFIG } from "@/data/portfolio";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -24,32 +31,30 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   process.env.URL ||
-  "https://saikrishnaweb.vercel.app";
-
-const title = "Sai Krishna Paila — Data Science Student & Software Engineer";
-const description =
-  "Sai Krishna Paila is a B.Tech Data Science student and Software Engineer building web experiences, AI systems, and exploring creative digital technology.";
+  SITE_CONFIG.siteUrl;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saikrishnaweb.vercel.app"),
-  title,
-  description,
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: SITE_CONFIG.title,
+  description: SITE_CONFIG.description,
   keywords: [
     "Sai Krishna Paila",
-    "Sai Krishna Paila developer",
-    "Sai Krishna Paila Data Science",
-    "Data Science student",
-    "Computer Science student",
-    "Web Developer",
     "Software Engineer",
-    "New Delhi developer",
-    "IILM University Data Science",
+    "Full-Stack Developer",
+    "AI Automation",
+    "Creative Technologist",
+    "Next.js",
+    "TypeScript",
+    "Remotion",
+    "Three.js",
+    "Kubernetes",
+    "New Delhi",
   ],
-  authors: [{ name: "Sai Krishna Paila", url: siteUrl }],
-  creator: "Sai Krishna Paila",
-  publisher: "Sai Krishna Paila",
+  authors: [{ name: SITE_CONFIG.name, url: siteUrl }],
+  creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
   alternates: {
-    canonical: "https://saikrishnaweb.vercel.app/",
+    canonical: `${SITE_CONFIG.siteUrl}/`,
   },
   icons: {
     icon: "/sk-logo.png",
@@ -57,35 +62,17 @@ export const metadata: Metadata = {
     apple: "/sk-logo.png",
   },
   openGraph: {
-    title,
-    description,
-    url: "https://saikrishnaweb.vercel.app/",
-    siteName: "Sai Krishna Paila",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    siteName: SITE_CONFIG.name,
     locale: "en_IN",
     type: "website",
-    images: [
-      {
-        url: "https://saikrishnaweb.vercel.app/og-image.jpg",
-        secureUrl: "https://saikrishnaweb.vercel.app/og-image.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "Sai Krishna Paila — Data Science Student & Software Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
-    images: [
-      {
-        url: "https://saikrishnaweb.vercel.app/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Sai Krishna Paila — Data Science Student & Software Engineer",
-      },
-    ],
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
   },
   robots: {
     index: true,
@@ -113,41 +100,60 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Person",
-        "name": "Sai Krishna Paila",
-        "jobTitle": "Software Engineer",
-        "url": "https://saikrishnaweb.vercel.app/",
-        "image": "https://saikrishnaweb.vercel.app/og-image.jpg",
-        "email": "saikrishnapaila28@gmail.com",
-        "sameAs": [
-          "https://github.com/saikrishnapaila28",
-          "https://www.linkedin.com/in/saikrishnapaila"
-        ]
+        name: SITE_CONFIG.name,
+        jobTitle: "Software Engineer",
+        description: SITE_CONFIG.description,
+        url: `${SITE_CONFIG.siteUrl}/`,
+        email: `mailto:${SITE_CONFIG.email}`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "New Delhi",
+          addressCountry: "IN",
+        },
+        worksFor: {
+          "@type": "Organization",
+          name: "Gridixa",
+          url: "https://www.gridixa.in",
+        },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "IILM University, Greater Noida",
+        },
+        knowsAbout: [
+          "Full-Stack Web Development",
+          "Next.js",
+          "TypeScript",
+          "Python",
+          "Docker",
+          "Kubernetes",
+          "AI Automation",
+          "Remotion",
+          "Three.js",
+          "Machine Learning",
+        ],
+        sameAs: [SITE_CONFIG.github, SITE_CONFIG.linkedin],
       },
       {
         "@type": "WebSite",
-        "name": "Sai Krishna Paila",
-        "url": "https://saikrishnaweb.vercel.app/",
-        "image": "https://saikrishnaweb.vercel.app/og-image.jpg"
-      }
-    ]
+        name: SITE_CONFIG.name,
+        url: `${SITE_CONFIG.siteUrl}/`,
+        description: SITE_CONFIG.description,
+      },
+    ],
   };
 
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${bricolageGrotesque.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="google-site-verification" content="_p2XQ-QnEbHnL-Yr8bJaP5UINxi3tHvdW8K68qITg-A" />
-        <link rel="image_src" href="https://saikrishnaweb.vercel.app/og-image.jpg" />
-        <meta name="image" content="https://saikrishnaweb.vercel.app/og-image.jpg" />
-        <meta itemProp="image" content="https://saikrishnaweb.vercel.app/og-image.jpg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#070E09] text-[#F7F4EE] min-h-screen font-cozy selection:bg-golden-500/30 selection:text-paper-50">
+      <body className="bg-paper text-ink min-h-dvh font-sans">
         {children}
       </body>
     </html>

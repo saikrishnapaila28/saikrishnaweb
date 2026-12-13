@@ -1,112 +1,484 @@
-import { ExternalLink } from "lucide-react";
-import ProjectCardVisual from "./ProjectCardVisual";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import Reveal from "./Reveal";
+import { PROJECTS } from "@/data/portfolio";
+
+type BeyondGlyphsView = "storyboard" | "cast" | "architecture";
+
+const PIPELINE_STAGES = [
+  {
+    step: "01",
+    name: "Script & narration intake",
+    detail: "Reads episode script, voiceover duration and phrase alignment to lock scene timing.",
+  },
+  {
+    step: "02",
+    name: "World & camera direction",
+    detail: "Evaluates camera-independent 3D rigs and subject-aware shots in Three.js and Remotion.",
+  },
+  {
+    step: "03",
+    name: "Offline audio stem mix",
+    detail: "Mixes dialogue, music, ambience and frame-aligned Foley stems offline at 48 kHz.",
+  },
+  {
+    step: "04",
+    name: "Storyboard review gate",
+    detail: "Renders a low-cost contact sheet with lenses, angles and audio cues before GPU encoding.",
+  },
+  {
+    step: "05",
+    name: "NVENC final render",
+    detail: "Outputs 1080 × 1920 at 30 FPS via FFmpeg h264_nvenc tuned for a 6 GB VRAM laptop GPU.",
+  },
+] as const;
 
 export default function Projects() {
-  const projects = [
-    {
-      id: "gridixa",
-      title: "GRIDIXA",
-      subtitle: "SEO · Web Development",
-      description: "SEO implementation and optimization work for the Gridixa website.",
-      website: "https://www.gridixa.in",
-      isInDevelopment: false,
-    },
-    {
-      id: "ai-olympiad",
-      title: "AI OLYMPIAD",
-      subtitle: "Web Design · Development · AWS",
-      description:
-        "Designed the website with a coworker, connected its pages and integrated AWS for content deployment.",
-      website: "https://ai.gridixa.in",
-      isInDevelopment: false,
-    },
-    {
-      id: "tinder-clone",
-      title: "TINDER CLONE",
-      subtitle: "React Native · Development",
-      description:
-        "Tinder-inspired mobile application developed as a learning project; remained in the development phase.",
-      website: null,
-      isInDevelopment: true,
-    },
-  ];
+  const [activeView, setActiveView] = useState<BeyondGlyphsView>("storyboard");
+
+  const [beyondGlyphs, campxTask, uncertaCat] = PROJECTS;
 
   return (
-    <section id="work" className="py-24 relative z-10 border-t border-white/10">
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
-        
-        <div className="space-y-10">
-          
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-cozy font-semibold text-golden-400 uppercase tracking-widest block">
-              Selected Work
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-medium text-paper-50">
-              Selected Work
+    <section
+      id="work"
+      tabIndex={-1}
+      className="py-24 sm:py-32 lg:py-36 relative z-10 bg-paper border-t border-rule"
+    >
+      <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 space-y-20 lg:space-y-28">
+        {/* Section Heading (no eyebrow, scale >= 44px on desktop) */}
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h2 className="lg:col-span-6 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink">
+              Selected work
             </h2>
-            <p className="text-base text-paper-300 font-cozy">
-              Web development projects and mobile applications.
+            <p className="lg:col-span-6 text-base sm:text-lg text-ink-muted max-w-[46ch] lg:justify-self-end">
+              Engineering systems spanning local 3D animation pipelines, containerized backend infrastructure and applied machine-learning research.
             </p>
           </div>
+        </Reveal>
 
-          {/* Clean Glass Project Cards */}
-          <div className="space-y-8">
-            {projects.map((proj) => (
+        {/* FLAGSHIP SHOWCASE: Project 01 — Beyond Glyphs */}
+        <Reveal>
+          <article className="space-y-10">
+            {/* Project header bar */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-rule items-end">
+              <div className="lg:col-span-8 space-y-2">
+                <p className="text-sm text-accent font-medium">
+                  Flagship engineering system ({beyondGlyphs.period})
+                </p>
+                <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.02em] leading-[1.08] text-ink">
+                  {beyondGlyphs.title}
+                </h3>
+                <p className="text-lg sm:text-xl text-ink-soft">
+                  {beyondGlyphs.subtitle}
+                </p>
+              </div>
+              <div className="lg:col-span-4 lg:text-right">
+                <p className="text-sm text-ink-muted">Current status</p>
+                <p className="text-base font-medium text-ink mt-1">
+                  {beyondGlyphs.status}
+                </p>
+              </div>
+            </div>
+
+            {/* Interactive Verified Production Showcase */}
+            <div className="space-y-4">
               <div
-                key={proj.id}
-                className="glass-3d-plane p-6 md:p-8 space-y-6 hover:border-golden-400/50 group"
+                role="tablist"
+                aria-label="Beyond Glyphs views"
+                className="flex flex-wrap items-center gap-2"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  
-                  {/* Left Info */}
-                  <div className="lg:col-span-6 space-y-4 font-cozy">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-golden-400">
-                        {proj.subtitle}
-                      </span>
-                      {proj.isInDevelopment && (
-                        <span className="glass-pill-apple px-3 py-1 text-[11px] font-medium text-golden-300">
-                          In Development
-                        </span>
-                      )}
+                {(
+                  [
+                    { id: "storyboard", label: "Storyboard contact sheet" },
+                    { id: "cast", label: "Cast rig lineup" },
+                    { id: "architecture", label: "Pipeline architecture" },
+                  ] as const
+                ).map((tab) => {
+                  const selected = activeView === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      id={`bg-tab-${tab.id}`}
+                      aria-selected={selected}
+                      aria-controls={`bg-panel-${tab.id}`}
+                      onClick={() => setActiveView(tab.id)}
+                      className={`min-h-[2.625rem] px-4 rounded-full text-sm font-medium transition-colors duration-150 whitespace-nowrap ${
+                        selected
+                          ? "bg-accent text-accent-ink"
+                          : "bg-paper-2 text-ink-soft border border-rule hover:border-accent-border hover:text-ink"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Panel 1: Real Storyboard Render */}
+              {activeView === "storyboard" && (
+                <div
+                  id="bg-panel-storyboard"
+                  role="tabpanel"
+                  aria-labelledby="bg-tab-storyboard"
+                >
+                  <figure className="surface-well overflow-hidden">
+                    <div className="relative aspect-[16/9] w-full bg-paper-3">
+                      <Image
+                        src="/projects/beyond-glyphs-storyboard.jpg"
+                        alt="Beyond Glyphs eight-shot 9:16 portrait storyboard contact sheet showing camera framing, lens specs, movement and audio cues"
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 1024px) 100vw, 1280px"
+                        className="object-cover object-top"
+                      />
                     </div>
+                    <figcaption className="px-5 py-4 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-ink-muted">
+                      <span>
+                        Automated previsualization contact sheet rendered directly from the Beyond Glyphs engine (8 vertical 9:16 shots with focal lengths, camera moves and audio cues).
+                      </span>
+                      <span className="font-mono-tech text-xs text-accent shrink-0">
+                        1080 × 1920 @ 30 FPS
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+              )}
 
-                    <h3 className="text-2xl sm:text-3xl font-display font-semibold text-paper-50 group-hover:text-golden-400 transition-colors tracking-wide">
-                      {proj.title}
-                    </h3>
+              {/* Panel 2: Real Cast Lineup Render */}
+              {activeView === "cast" && (
+                <div
+                  id="bg-panel-cast"
+                  role="tabpanel"
+                  aria-labelledby="bg-tab-cast"
+                >
+                  <figure className="surface-well overflow-hidden">
+                    <div className="relative aspect-[16/9] w-full bg-paper-3">
+                      <Image
+                        src="/projects/beyond-glyphs-cast.jpg"
+                        alt="Beyond Glyphs reusable character rig lineup showing metric scale references from 0.56 m to 1.98 m"
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 1024px) 100vw, 1280px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <figcaption className="px-5 py-4 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-ink-muted">
+                      <span>
+                        Locked character rigs and metric height validation sheet shared across recurring episodes for visual continuity.
+                      </span>
+                      <span className="font-mono-tech text-xs text-accent shrink-0">
+                        Reusable Three.js rigs
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+              )}
 
-                    <p className="text-base text-paper-200/90 leading-relaxed font-cozy">
-                      {proj.description}
-                    </p>
-
-                    {/* Button */}
-                    {proj.website && (
-                      <div className="pt-2">
-                        <a
-                          href={proj.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-2.5 bg-golden-500 text-botanica-950 font-cozy font-bold text-xs rounded-full hover:bg-golden-400 hover:scale-[1.02] transition-all"
-                        >
-                          <span>Visit Website</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    )}
+              {/* Panel 3: Verified 5-Stage Pipeline Architecture */}
+              {activeView === "architecture" && (
+                <div
+                  id="bg-panel-architecture"
+                  role="tabpanel"
+                  aria-labelledby="bg-tab-architecture"
+                  className="surface-well p-6 sm:p-8"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-6 border-b border-rule">
+                    <h4 className="font-display text-xl font-semibold text-ink">
+                      Local episodic production pipeline
+                    </h4>
+                    <span className="font-mono-tech text-xs text-accent">
+                      Remotion + Three.js + FFmpeg NVENC
+                    </span>
                   </div>
+                  <ol className="grid grid-cols-1 md:grid-cols-5 gap-6 pt-6">
+                    {PIPELINE_STAGES.map((stage) => (
+                      <li
+                        key={stage.step}
+                        className="space-y-2 md:border-l md:first:border-l-0 md:first:pl-0 md:pl-5 border-rule"
+                      >
+                        <span className="font-mono-tech text-xs text-accent block">
+                          Stage {stage.step}
+                        </span>
+                        <p className="text-sm font-semibold text-ink">
+                          {stage.name}
+                        </p>
+                        <p className="text-sm text-ink-muted leading-relaxed">
+                          {stage.detail}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
 
-                  {/* Right Visual Preview */}
-                  <div className="lg:col-span-6">
-                    <ProjectCardVisual
-                      projectId={proj.id}
+            {/* Editorial Narrative + Verified Technical Specs */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-2">
+              <div className="lg:col-span-7 space-y-6">
+                <p className="text-base sm:text-lg text-ink-soft leading-relaxed max-w-[62ch]">
+                  {beyondGlyphs.summary}
+                </p>
+
+                <div className="space-y-2">
+                  <h4 className="text-sm font-semibold text-ink">
+                    Problem addressed
+                  </h4>
+                  <p className="text-base text-ink-muted leading-relaxed max-w-[62ch]">
+                    {beyondGlyphs.problem}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h4 className="text-sm font-semibold text-ink">
+                    What I built
+                  </h4>
+                  <ul className="space-y-2.5 text-base text-ink-soft leading-relaxed">
+                    {beyondGlyphs.built.map((point) => (
+                      <li key={point} className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <details className="group border-t border-rule pt-4">
+                  <summary className="cursor-pointer list-none inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-150">
+                    <span>Key engineering decisions</span>
+                    <ChevronDown
+                      className="w-4 h-4 transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
                     />
-                  </div>
+                  </summary>
+                  <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-ink-muted leading-relaxed">
+                    {beyondGlyphs.decisions.map((decision) => (
+                      <li key={decision} className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 rounded-full bg-rule-strong shrink-0"
+                        />
+                        <span>{decision}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
 
+              <div className="lg:col-span-5 space-y-8 lg:border-l lg:border-rule lg:pl-10">
+                <div>
+                  <h4 className="text-sm font-semibold text-ink pb-3 border-b border-rule">
+                    Verified production specs
+                  </h4>
+                  <dl className="divide-y divide-rule text-sm">
+                    {beyondGlyphs.specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="py-3.5 flex items-baseline justify-between gap-4"
+                      >
+                        <dt className="text-ink-muted">{spec.label}</dt>
+                        <dd className="font-mono-tech text-ink text-right">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+
+                <div className="space-y-3">
+                  <h4 className="text-sm font-semibold text-ink">
+                    Technology stack
+                  </h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {beyondGlyphs.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="px-3 py-1.5 rounded-md bg-paper-2 border border-rule text-sm text-ink-soft"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          </article>
+        </Reveal>
 
+        {/* ASYMMETRIC SPLIT: Project 02 (CampxTask, 7 cols) + Project 03 (UncertaCat, 5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 border-t border-rule items-start">
+          {/* Project 02: CampxTask */}
+          <Reveal className="lg:col-span-7">
+            <article className="surface-well p-6 sm:p-8 lg:p-10 space-y-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6 border-b border-rule">
+                <div className="space-y-1">
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+                    {campxTask.title}
+                  </h3>
+                  <p className="text-base text-accent font-medium">
+                    {campxTask.subtitle}
+                  </p>
+                </div>
+                <span className="text-sm text-ink-muted">{campxTask.period}</span>
+              </div>
+
+              <p className="text-base text-ink-soft leading-relaxed">
+                {campxTask.summary}
+              </p>
+
+              {/* Verified Local Kubernetes & Docker Topology */}
+              <div
+                aria-label="CampxTask local Kubernetes deployment architecture"
+                className="rounded-lg bg-paper border border-rule p-5 space-y-4"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs font-mono-tech text-ink-muted">
+                  <span>Local cluster topology</span>
+                  <span className="text-accent">k8s/deployment.yaml + service.yaml</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono-tech">
+                  <div className="p-3 rounded-md bg-paper-2 border border-rule space-y-1">
+                    <div className="text-accent font-semibold">NodePort service</div>
+                    <div className="text-ink">campxtask-service</div>
+                    <div className="text-ink-muted">TCP :30080 to :5000</div>
+                  </div>
+                  <div className="p-3 rounded-md bg-paper-2 border border-rule space-y-1">
+                    <div className="text-accent font-semibold">2 ready replicas</div>
+                    <div className="text-ink">Gunicorn + Flask</div>
+                    <div className="text-ink-muted">python:3.12-slim</div>
+                  </div>
+                  <div className="p-3 rounded-md bg-paper-2 border border-rule space-y-1">
+                    <div className="text-accent font-semibold">Health & tests</div>
+                    <div className="text-ink">GET /health probes</div>
+                    <div className="text-ink-muted">9 passing pytest tests</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="text-sm font-semibold text-ink">
+                  What I built and verified
+                </h4>
+                <ul className="space-y-2 text-sm sm:text-base text-ink-soft leading-relaxed">
+                  {campxTask.built.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <ul className="flex flex-wrap gap-2">
+                  {campxTask.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md bg-paper border border-rule text-xs font-medium text-ink-soft"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                {campxTask.repoUrl && (
+                  <a
+                    href={campxTask.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary shrink-0"
+                  >
+                    <span>{campxTask.repoLabel}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </article>
+          </Reveal>
+
+          {/* Project 03: UncertaCat (Distinct editorial research profile, zero fabricated metrics) */}
+          <Reveal className="lg:col-span-5" delay={0.08}>
+            <article className="pt-7 border-t-2 border-accent space-y-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="space-y-1">
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+                    {uncertaCat.title}
+                  </h3>
+                  <p className="text-base text-accent font-medium">
+                    {uncertaCat.subtitle}
+                  </p>
+                </div>
+                <span className="text-sm text-ink-muted shrink-0">
+                  {uncertaCat.period}
+                </span>
+              </div>
+
+              <p className="text-base text-ink-soft leading-relaxed">
+                {uncertaCat.summary}
+              </p>
+
+              <div className="space-y-2">
+                <h4 className="text-sm font-semibold text-ink">
+                  Research motivation
+                </h4>
+                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                  {uncertaCat.problem}
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <h4 className="text-sm font-semibold text-ink">
+                  Implementation & scope
+                </h4>
+                <ul className="space-y-2 text-sm sm:text-base text-ink-soft leading-relaxed">
+                  {uncertaCat.built.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <dl className="divide-y divide-rule border-y border-rule text-sm">
+                {uncertaCat.specs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="py-3 flex items-baseline justify-between gap-4"
+                  >
+                    <dt className="text-ink-muted">{spec.label}</dt>
+                    <dd className="text-ink font-medium text-right">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <ul className="flex flex-wrap gap-2">
+                {uncertaCat.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md bg-paper-2 border border-rule text-xs font-medium text-ink-soft"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>
