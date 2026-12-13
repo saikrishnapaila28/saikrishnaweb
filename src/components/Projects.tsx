@@ -140,6 +140,7 @@ export default function Projects() {
                         fill
                         unoptimized
                         loading="eager"
+                        decoding="async"
                         sizes="(max-width: 1024px) 100vw, 1200px"
                         className="object-cover object-top"
                       />
@@ -171,6 +172,7 @@ export default function Projects() {
                         fill
                         unoptimized
                         loading="eager"
+                        decoding="async"
                         sizes="(max-width: 1024px) 100vw, 1200px"
                         className="object-cover object-top"
                       />

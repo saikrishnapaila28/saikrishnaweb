@@ -6,7 +6,7 @@ export default function About() {
     <section
       id="about"
       tabIndex={-1}
-      className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-rule"
+      className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-rule perf-section"
     >
       <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">

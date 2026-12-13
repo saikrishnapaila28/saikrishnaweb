@@ -11,8 +11,11 @@ export default function GlassPointerLight() {
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const isLow =
+      document.documentElement.getAttribute("data-perf") === "low" ||
+      ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
 
-    if (!finePointer.matches || reducedMotion.matches) {
+    if (!finePointer.matches || reducedMotion.matches || isLow) {
       return;
     }
 

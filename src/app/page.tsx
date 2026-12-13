@@ -1,3 +1,4 @@
+import PerformanceTier from "@/components/PerformanceTier";
 import CinematicBackground from "@/components/CinematicBackground";
 import SynthSparkles from "@/components/SynthSparkles";
 import GlassPointerLight from "@/components/GlassPointerLight";
@@ -15,6 +16,8 @@ import { ResumeProvider } from "@/components/ResumeContext";
 export default function Home() {
   return (
     <ResumeProvider>
+      <PerformanceTier />
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

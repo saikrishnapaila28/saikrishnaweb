@@ -16,6 +16,11 @@ interface SporeParticle {
   swaySpeed: number;
 }
 
+interface NavigatorPerf extends Navigator {
+  deviceMemory?: number;
+  connection?: { saveData?: boolean };
+}
+
 export default function SynthSparkles() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -24,7 +29,18 @@ export default function SynthSparkles() {
     if (!canvas) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
+    const coarseQuery = window.matchMedia("(pointer: coarse)");
+    const nav = navigator as NavigatorPerf;
+    const isLowEnd =
+      Boolean(nav.connection?.saveData) ||
+      (nav.deviceMemory ?? 8) <= 4 ||
+      (nav.hardwareConcurrency ?? 8) <= 4;
+
+    // Skip continuous canvas animation on mobile/touch, reduced motion, or low-end devices
+    // to keep scroll compositing locked at 60 FPS and save battery.
+    if (motionQuery.matches || coarseQuery.matches || window.innerWidth < 1024 || isLowEnd) {
+      return;
+    }
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -32,6 +48,8 @@ export default function SynthSparkles() {
     let animationFrameId = 0;
     let isVisible = !document.hidden;
     let isRunning = false;
+    let lastFrameTime = 0;
+    const FRAME_INTERVAL = 1000 / 30; // 30 FPS is silky for slow drifting motes and halves CPU/GPU cost
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -43,7 +61,7 @@ export default function SynthSparkles() {
       "rgba(128, 178, 142, ",
     ];
 
-    const count = width < 768 ? 14 : 24;
+    const count = 20;
     const particles: SporeParticle[] = Array.from({ length: count }, () => {
       const maxAlpha = Math.random() * 0.34 + 0.24;
       return {
@@ -51,54 +69,57 @@ export default function SynthSparkles() {
         y: Math.random() * height,
         radius: Math.random() * 1.35 + 0.75,
         color: palette[Math.floor(Math.random() * palette.length)],
-        vx: Math.random() * 0.09 + 0.03,
-        vy: -(Math.random() * 0.14 + 0.05),
+        vx: Math.random() * 0.16 + 0.05,
+        vy: -(Math.random() * 0.24 + 0.09),
         alpha: Math.random() * maxAlpha,
-        alphaSpeed: (Math.random() * 0.005 + 0.0025) * (Math.random() > 0.5 ? 1 : -1),
+        alphaSpeed: (Math.random() * 0.008 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
         maxAlpha,
         swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: Math.random() * 0.009 + 0.004,
+        swaySpeed: Math.random() * 0.014 + 0.007,
       };
     });
 
-    const render = () => {
+    const render = (now: number) => {
       if (!isVisible) {
         isRunning = false;
         return;
       }
 
-      ctx.clearRect(0, 0, width, height);
+      if (now - lastFrameTime >= FRAME_INTERVAL) {
+        lastFrameTime = now;
+        ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.swayPhase += p.swaySpeed;
-        p.x += p.vx + Math.sin(p.swayPhase) * 0.11;
-        p.y += p.vy;
-        p.alpha += p.alphaSpeed;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.swayPhase += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.18;
+          p.y += p.vy;
+          p.alpha += p.alphaSpeed;
 
-        if (p.alpha >= p.maxAlpha) {
-          p.alpha = p.maxAlpha;
-          p.alphaSpeed = -Math.abs(p.alphaSpeed);
-        } else if (p.alpha <= 0.08) {
-          p.alpha = 0.08;
-          p.alphaSpeed = Math.abs(p.alphaSpeed);
+          if (p.alpha >= p.maxAlpha) {
+            p.alpha = p.maxAlpha;
+            p.alphaSpeed = -Math.abs(p.alphaSpeed);
+          } else if (p.alpha <= 0.08) {
+            p.alpha = 0.08;
+            p.alphaSpeed = Math.abs(p.alphaSpeed);
+          }
+
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 12) p.x = -12;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 2, 0, Math.PI * 2);
+          ctx.fillStyle = `${p.color}${(p.alpha * 0.24).toFixed(3)})`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `${p.color}${p.alpha.toFixed(3)})`;
+          ctx.fill();
         }
-
-        if (p.y < -12) {
-          p.y = height + 12;
-          p.x = Math.random() * width;
-        }
-        if (p.x > width + 12) p.x = -12;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 2, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${(p.alpha * 0.24).toFixed(3)})`;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${p.alpha.toFixed(3)})`;
-        ctx.fill();
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -123,7 +144,9 @@ export default function SynthSparkles() {
     };
 
     const handleResize = () => {
-      if (Math.abs(window.innerWidth - width) < 4 && Math.abs(window.innerHeight - height) < 120) {
+      if (window.innerWidth < 1024) {
+        stop();
+        ctx.clearRect(0, 0, width, height);
         return;
       }
       width = canvas.width = window.innerWidth;
@@ -143,7 +166,7 @@ export default function SynthSparkles() {
     window.addEventListener("resize", handleResize, { passive: true });
     motionQuery.addEventListener("change", handleMotionChange);
 
-    const timer = window.setTimeout(start, 200);
+    const timer = window.setTimeout(start, 240);
 
     return () => {
       window.clearTimeout(timer);
@@ -158,7 +181,7 @@ export default function SynthSparkles() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-[1] w-full h-lvh"
+      className="hidden lg:block fixed inset-0 pointer-events-none z-[1] w-full h-lvh"
     />
   );
 }
