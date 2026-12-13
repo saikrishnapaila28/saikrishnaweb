@@ -10,7 +10,7 @@ export default function CinematicBackground() {
         contain: "strict",
       }}
     >
-      {/* Exact native 4K (3840x2176) botanical greenhouse fixed to viewport — zero stretching, zero recompression */}
+      {/* Exact native 4K (3840x2176) botanical greenhouse with mild 3px optical depth-of-field blur */}
       <Image
         src="/hero-bg.jpg"
         alt=""
@@ -19,13 +19,16 @@ export default function CinematicBackground() {
         unoptimized
         fetchPriority="high"
         sizes="100vw"
-        className="object-cover object-[58%_32%] md:object-[50%_35%] select-none pointer-events-none"
+        className="object-cover object-[58%_32%] md:object-[50%_35%] blur-[3px] scale-[1.018] select-none pointer-events-none"
       />
 
-      {/* Minimal directional reading scrim preserving original golden sunlight and botanical foliage */}
+      {/* Soft deep charcoal atmospheric base layer grounding the scene without muddying sunset warmth */}
+      <div className="absolute inset-0 bg-veil-charcoal" />
+
+      {/* Balanced directional reading scrim */}
       <div className="absolute inset-0 bg-veil-directional" />
 
-      {/* Minimal top and bottom vignette */}
+      {/* Cinema edge vignette */}
       <div className="absolute inset-0 bg-veil-vertical" />
 
       {/* Ultra-fine 35mm analog grain */}

@@ -34,55 +34,56 @@
   --color-sunset-amber: oklch(77.5% 0.142 54);
   --color-sunset-copper: oklch(64.5% 0.156 33);
 
-  /* Environmental Liquid Glass Interior & Specular Tokens (8-18% genuine translucency) */
-  --glass-bg-card: oklch(14% 0.018 144 / 0.34);
-  --glass-bg-card-tint: oklch(19% 0.024 72 / 0.14);
-  --glass-bg-nav: oklch(13% 0.018 146 / 0.36);
-  --glass-bg-nav-scrolled: oklch(12% 0.018 146 / 0.52);
-  --glass-bg-control: oklch(16% 0.020 144 / 0.30);
-  --glass-bg-control-hover: oklch(24% 0.036 62 / 0.34);
-  --glass-bg-chip: oklch(15% 0.018 145 / 0.34);
-  --glass-bg-chip-hover: oklch(24% 0.040 58 / 0.34);
-  --glass-bg-footer: oklch(12% 0.016 148 / 0.44);
-  --glass-bg-modal: oklch(13% 0.016 148 / 0.84);
-  --glass-bg-fallback: oklch(16% 0.016 146 / 0.88);
+  /* Environmental Liquid Glass Interior & Specular Tokens (calm, grounded translucency) */
+  --glass-bg-card: oklch(11% 0.012 146 / 0.44);
+  --glass-bg-card-tint: oklch(15% 0.016 74 / 0.16);
+  --glass-bg-nav: oklch(10% 0.012 146 / 0.48);
+  --glass-bg-nav-scrolled: oklch(9.5% 0.012 146 / 0.64);
+  --glass-bg-control: oklch(13% 0.014 146 / 0.42);
+  --glass-bg-control-hover: oklch(20% 0.026 62 / 0.40);
+  --glass-bg-chip: oklch(12% 0.012 146 / 0.44);
+  --glass-bg-chip-hover: oklch(20% 0.030 58 / 0.38);
+  --glass-bg-footer: oklch(9.5% 0.012 148 / 0.56);
+  --glass-bg-modal: oklch(11% 0.014 148 / 0.88);
+  --glass-bg-fallback: oklch(14% 0.014 146 / 0.90);
 
-  /* Environmental Iridescent Perimeter Colours (Champagne, Amber, Copper, Moss, Deep Teal) */
-  --irid-champagne: oklch(95% 0.035 78 / 0.56);
-  --irid-amber: oklch(80% 0.145 58 / 0.58);
-  --irid-copper: oklch(66% 0.150 35 / 0.46);
-  --irid-moss: oklch(64% 0.105 150 / 0.44);
-  --irid-teal: oklch(58% 0.085 186 / 0.38);
-  --irid-soft: oklch(94% 0.020 84 / 0.18);
-  --irid-hot: oklch(96% 0.055 70 / 0.86);
-  --irid-hot-amber: oklch(81% 0.155 56 / 0.68);
+  /* Restrained Whisper-Thin Environmental Iridescent Perimeter Colours */
+  --irid-champagne: oklch(94% 0.022 78 / 0.20);
+  --irid-amber: oklch(78% 0.115 58 / 0.22);
+  --irid-copper: oklch(66% 0.115 36 / 0.16);
+  --irid-moss: oklch(62% 0.075 150 / 0.16);
+  --irid-teal: oklch(58% 0.060 186 / 0.13);
+  --irid-soft: oklch(94% 0.014 84 / 0.07);
+  --irid-hot: oklch(95% 0.038 72 / 0.44);
+  --irid-hot-amber: oklch(80% 0.125 56 / 0.32);
 
-  /* Specular Inner Bevels & Depth Shadows */
-  --glass-inner-top: oklch(97% 0.025 76 / 0.24);
-  --glass-inner-bottom: oklch(62% 0.09 152 / 0.16);
-  --glass-inner-left: oklch(82% 0.11 60 / 0.14);
-  --glass-inner-right: oklch(64% 0.08 184 / 0.12);
-  --glass-shadow-depth: oklch(4% 0.010 148 / 0.54);
-  --glass-shadow-warm: oklch(72% 0.13 52 / 0.16);
+  /* Delicate Specular Inner Bevels & Calm Depth Shadows */
+  --glass-inner-top: oklch(97% 0.018 76 / 0.12);
+  --glass-inner-bottom: oklch(62% 0.06 152 / 0.06);
+  --glass-inner-left: oklch(82% 0.08 60 / 0.05);
+  --glass-inner-right: oklch(64% 0.05 184 / 0.05);
+  --glass-shadow-depth: oklch(3% 0.008 148 / 0.58);
+  --glass-shadow-warm: oklch(68% 0.09 52 / 0.09);
 
-  /* Pointer-Responsive Surface Sheen */
-  --pointer-sheen-core: oklch(96% 0.045 72 / 0.16);
-  --pointer-sheen-amber: oklch(78% 0.135 58 / 0.10);
-  --pointer-sheen-moss: oklch(64% 0.10 150 / 0.06);
+  /* Restrained Pointer-Responsive Surface Sheen */
+  --pointer-sheen-core: oklch(96% 0.030 72 / 0.09);
+  --pointer-sheen-amber: oklch(78% 0.110 58 / 0.055);
+  --pointer-sheen-moss: oklch(64% 0.075 150 / 0.03);
 
   /* Rules & Utilities */
-  --color-rule: oklch(96% 0.015 84 / 0.13);
-  --color-rule-strong: oklch(96% 0.018 82 / 0.24);
+  --color-rule: oklch(96% 0.010 84 / 0.09);
+  --color-rule-strong: oklch(96% 0.014 82 / 0.17);
   --color-selection: oklch(78% 0.135 58 / 0.34);
-  --color-scrollbar-thumb: oklch(78% 0.135 58 / 0.36);
-  --color-scrollbar-thumb-hover: oklch(78% 0.135 58 / 0.62);
+  --color-scrollbar-thumb: oklch(78% 0.135 58 / 0.34);
+  --color-scrollbar-thumb-hover: oklch(78% 0.135 58 / 0.56);
 
-  /* Minimal Continuous Environmental Readability Veils */
-  --veil-left: oklch(10% 0.015 148 / 0.44);
-  --veil-mid: oklch(11% 0.015 148 / 0.16);
-  --veil-right: oklch(11% 0.014 148 / 0.05);
-  --veil-top: oklch(10% 0.014 148 / 0.24);
-  --veil-bottom: oklch(10% 0.015 148 / 0.36);
+  /* Deep Charcoal-Botanical Atmospheric Veils */
+  --veil-charcoal: oklch(7.5% 0.008 148 / 0.36);
+  --veil-left: oklch(8% 0.010 148 / 0.58);
+  --veil-mid: oklch(9% 0.010 148 / 0.30);
+  --veil-right: oklch(9% 0.010 148 / 0.18);
+  --veil-top: oklch(7.5% 0.010 148 / 0.42);
+  --veil-bottom: oklch(7.5% 0.010 148 / 0.56);
   --bloom-sun: oklch(78% 0.135 58 / 0.18);
   --bloom-sun-mid: oklch(70% 0.135 44 / 0.07);
 
@@ -298,27 +299,27 @@ p {
   background:
     linear-gradient(
       148deg,
-      oklch(96% 0.025 78 / 0.09) 0%,
+      oklch(96% 0.018 78 / 0.05) 0%,
       var(--glass-bg-card-tint) 28%,
       var(--glass-bg-card) 68%,
-      oklch(18% 0.028 152 / 0.28) 100%
+      oklch(13% 0.018 152 / 0.36) 100%
     );
-  backdrop-filter: blur(24px) saturate(155%) brightness(1.04);
-  -webkit-backdrop-filter: blur(24px) saturate(155%) brightness(1.04);
+  backdrop-filter: blur(26px) saturate(140%) brightness(1.01);
+  -webkit-backdrop-filter: blur(26px) saturate(140%) brightness(1.01);
   border-radius: var(--radius-card);
   box-shadow:
     inset 0 1px 0 var(--glass-inner-top),
     inset 0 -1px 0 var(--glass-inner-bottom),
     inset 1px 0 0 var(--glass-inner-left),
     inset -1px 0 0 var(--glass-inner-right),
-    0 20px 44px -16px var(--glass-shadow-depth);
+    0 22px 48px -18px var(--glass-shadow-depth);
   transition:
     transform var(--dur-short) var(--ease-out),
     box-shadow var(--dur-short) var(--ease-out),
     background-color var(--dur-short) var(--ease-out);
 }
 
-/* Full-perimeter multicoloured environmental iridescent rim + pointer-intensified refraction */
+/* Whisper-thin full-perimeter environmental iridescent rim + pointer-intensified refraction */
 .liquid-glass::before {
   content: "";
   position: absolute;
@@ -332,17 +333,7 @@ p {
       240px circle at var(--mx) var(--my),
       var(--irid-hot) 0%,
       var(--irid-hot-amber) 34%,
-      transparent 74%
-    ),
-    radial-gradient(
-      18px circle at 14% 0%,
-      var(--irid-hot) 0%,
-      transparent 75%
-    ),
-    radial-gradient(
-      22px circle at 88% 100%,
-      var(--irid-amber) 0%,
-      transparent 75%
+      transparent 72%
     ),
     conic-gradient(
       from 215deg at 50% 50%,
@@ -362,7 +353,7 @@ p {
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  opacity: calc(0.76 + var(--glass-active) * 0.24);
+  opacity: calc(0.58 + var(--glass-active) * 0.28);
   transition: opacity var(--dur-short) var(--ease-out);
 }
 
@@ -394,11 +385,9 @@ p {
   box-shadow:
     inset 0 1px 0 var(--irid-champagne),
     inset 0 -1px 0 var(--irid-moss),
-    inset 1px 0 0 var(--irid-amber),
-    inset -1px 0 0 var(--irid-teal),
-    0 24px 52px -16px var(--glass-shadow-depth),
-    0 0 28px -10px var(--glass-shadow-warm);
-  transform: translateY(-2px);
+    0 24px 52px -18px var(--glass-shadow-depth),
+    0 0 22px -12px var(--glass-shadow-warm);
+  transform: translateY(-1px);
 }
 
 /* Floating Liquid Glass Navbar */
@@ -406,12 +395,12 @@ p {
   border-radius: var(--radius-pill);
   background: linear-gradient(
     135deg,
-    oklch(96% 0.025 78 / 0.09) 0%,
+    oklch(96% 0.018 78 / 0.05) 0%,
     var(--glass-bg-nav) 45%,
-    oklch(17% 0.026 70 / 0.34) 100%
+    oklch(13% 0.016 70 / 0.44) 100%
   );
-  backdrop-filter: blur(28px) saturate(165%) brightness(1.06);
-  -webkit-backdrop-filter: blur(28px) saturate(165%) brightness(1.06);
+  backdrop-filter: blur(28px) saturate(145%) brightness(1.01);
+  -webkit-backdrop-filter: blur(28px) saturate(145%) brightness(1.01);
 }
 
 .nav-pill-scrolled {
@@ -623,13 +612,13 @@ p {
 .glass-chip {
   background: linear-gradient(
     140deg,
-    oklch(96% 0.02 78 / 0.08),
+    oklch(96% 0.015 78 / 0.05),
     var(--glass-bg-chip)
   );
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid oklch(94% 0.025 78 / 0.16);
-  border-top-color: oklch(96% 0.03 72 / 0.26);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid oklch(94% 0.016 78 / 0.10);
+  border-top-color: oklch(96% 0.020 72 / 0.15);
   border-radius: var(--radius-sm);
   color: var(--color-ink-soft);
   transition:
@@ -643,14 +632,12 @@ p {
 .glass-chip:hover {
   background: linear-gradient(
     135deg,
-    oklch(80% 0.135 58 / 0.20),
-    oklch(56% 0.09 150 / 0.18)
+    oklch(80% 0.11 58 / 0.16),
+    oklch(56% 0.075 150 / 0.14)
   );
   border-color: var(--irid-amber);
   color: var(--color-ink);
-  box-shadow:
-    inset 0 1px 0 var(--glass-inner-top),
-    0 6px 16px -6px var(--glass-shadow-warm);
+  box-shadow: inset 0 1px 0 var(--glass-inner-top);
   transform: translateY(-1px);
 }
 
@@ -730,6 +717,10 @@ p {
 /* ================================================================
    CONTINUOUS VIEWPORT-FIXED BOTANICAL ENVIRONMENT VEILS
    ================================================================ */
+.bg-veil-charcoal {
+  background-color: var(--veil-charcoal);
+}
+
 .bg-veil-directional {
   background: linear-gradient(
     102deg,
