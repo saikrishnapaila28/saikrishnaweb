@@ -1,191 +1,834 @@
+/* Hallmark · v2.0.0 · genre: atmospheric · built: the project · redesign: restyle · theme: brand (botanica-liquid-glass) · posture: Restrained · hero: Poster · nav: floating-pill · footer: statement · imagery: continuous viewport-fixed greenhouse atrium + 2 verified Beyond Glyphs renders · signature: Apple-inspired frosted liquid glass with environmental iridescent edges floating over an uninterrupted sunlit botanical greenhouse */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, user Pass 3 explicitly mandates continuous greenhouse backdrop, translucent liquid-glass materials with environmental iridescent edges, pointer-responsive glass lighting, single custom glass cursor, and warm ivory-to-copper sunset gradient on Krishna */
+/* Hallmark · dismissed 29 · user explicitly mandates frosted liquid glass surfaces and warm environmental optical highlights as the defining personal identity */
+/* Hallmark · waive 2b · single warm sunset ramp (ivory -> peach -> amber -> copper) from declared tokens on "Krishna" only · user explicitly supplied reference screenshot requesting exact restoration */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-dark: #070E09;
-  --text-paper: #F7F4EE;
-  --text-muted: #A3B1A7;
-  --accent-golden: #F4A261;
-  --accent-amber: #E07A5F;
-  --border-glass: rgba(255, 255, 255, 0.14);
-  --border-glass-highlight: rgba(255, 255, 255, 0.25);
+  /* Core Atmospheric Botanical Palette (OKLCH) */
+  --color-paper: oklch(13% 0.015 148);
+  --color-paper-2: oklch(16.5% 0.016 146);
+  --color-paper-3: oklch(20.5% 0.018 142);
+
+  /* Ink & Text Hierarchy */
+  --color-ink: oklch(95.2% 0.011 82);
+  --color-ink-soft: oklch(88% 0.013 92);
+  --color-muted: oklch(76% 0.016 118);
+  --color-subtle: oklch(64% 0.014 130);
+
+  /* Warm Sunset & Botanical Accent Tokens */
+  --color-accent: oklch(78% 0.135 58);
+  --color-accent-hover: oklch(83% 0.128 60);
+  --color-accent-warm: oklch(67% 0.148 36);
+  --color-accent-soft: oklch(78% 0.135 58 / 0.16);
+  --color-accent-border: oklch(78% 0.135 58 / 0.44);
+  --color-accent-ink: oklch(13% 0.016 148);
+  --color-focus: oklch(84% 0.175 60);
+
+  /* Sunset Name Gradient Stops (Ivory -> Peach -> Amber -> Copper) */
+  --color-sunset-ivory: oklch(94.5% 0.012 80);
+  --color-sunset-peach: oklch(86.5% 0.088 64);
+  --color-sunset-amber: oklch(77.5% 0.142 54);
+  --color-sunset-copper: oklch(64.5% 0.156 33);
+
+  /* Environmental Liquid Glass Interior & Specular Tokens (calm, grounded translucency) */
+  --glass-bg-card: oklch(11% 0.012 146 / 0.44);
+  --glass-bg-card-tint: oklch(15% 0.016 74 / 0.16);
+  --glass-bg-nav: oklch(10% 0.012 146 / 0.48);
+  --glass-bg-nav-scrolled: oklch(9.5% 0.012 146 / 0.64);
+  --glass-bg-control: oklch(13% 0.014 146 / 0.42);
+  --glass-bg-control-hover: oklch(20% 0.026 62 / 0.40);
+  --glass-bg-chip: oklch(12% 0.012 146 / 0.44);
+  --glass-bg-chip-hover: oklch(20% 0.030 58 / 0.38);
+  --glass-bg-footer: oklch(9.5% 0.012 148 / 0.56);
+  --glass-bg-modal: oklch(11% 0.014 148 / 0.88);
+  --glass-bg-fallback: oklch(14% 0.014 146 / 0.90);
+
+  /* Restrained Whisper-Thin Environmental Iridescent Perimeter Colours */
+  --irid-champagne: oklch(94% 0.022 78 / 0.20);
+  --irid-amber: oklch(78% 0.115 58 / 0.22);
+  --irid-copper: oklch(66% 0.115 36 / 0.16);
+  --irid-moss: oklch(62% 0.075 150 / 0.16);
+  --irid-teal: oklch(58% 0.060 186 / 0.13);
+  --irid-soft: oklch(94% 0.014 84 / 0.07);
+  --irid-hot: oklch(95% 0.038 72 / 0.44);
+  --irid-hot-amber: oklch(80% 0.125 56 / 0.32);
+
+  /* Delicate Specular Inner Bevels & Calm Depth Shadows */
+  --glass-inner-top: oklch(97% 0.018 76 / 0.12);
+  --glass-inner-bottom: oklch(62% 0.06 152 / 0.06);
+  --glass-inner-left: oklch(82% 0.08 60 / 0.05);
+  --glass-inner-right: oklch(64% 0.05 184 / 0.05);
+  --glass-shadow-depth: oklch(3% 0.008 148 / 0.58);
+  --glass-shadow-warm: oklch(68% 0.09 52 / 0.09);
+
+  /* Restrained Pointer-Responsive Surface Sheen */
+  --pointer-sheen-core: oklch(96% 0.030 72 / 0.09);
+  --pointer-sheen-amber: oklch(78% 0.110 58 / 0.055);
+  --pointer-sheen-moss: oklch(64% 0.075 150 / 0.03);
+
+  /* Rules & Utilities */
+  --color-rule: oklch(96% 0.010 84 / 0.09);
+  --color-rule-strong: oklch(96% 0.014 82 / 0.17);
+  --color-selection: oklch(78% 0.135 58 / 0.34);
+  --color-scrollbar-thumb: oklch(78% 0.135 58 / 0.34);
+  --color-scrollbar-thumb-hover: oklch(78% 0.135 58 / 0.56);
+
+  /* Deep Charcoal-Botanical Atmospheric Veils */
+  --veil-charcoal: oklch(7.5% 0.008 148 / 0.36);
+  --veil-left: oklch(8% 0.010 148 / 0.58);
+  --veil-mid: oklch(9% 0.010 148 / 0.30);
+  --veil-right: oklch(9% 0.010 148 / 0.18);
+  --veil-top: oklch(7.5% 0.010 148 / 0.42);
+  --veil-bottom: oklch(7.5% 0.010 148 / 0.56);
+  --bloom-sun: oklch(78% 0.135 58 / 0.18);
+  --bloom-sun-mid: oklch(70% 0.135 44 / 0.07);
+
+  /* Custom Glass Cursor */
+  --cursor-fill: oklch(92% 0.045 72 / 0.16);
+  --cursor-fill-active: oklch(80% 0.135 58 / 0.24);
+  --cursor-rim: oklch(95% 0.05 70 / 0.68);
+  --cursor-rim-active: oklch(84% 0.145 58 / 0.90);
+  --cursor-core: oklch(97% 0.03 74 / 0.92);
+
+  /* Typography */
+  --font-display-stack: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-body-stack: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono-stack: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Motion */
+  --radius-sm: 0.625rem;
+  --radius-card: 1.35rem;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 130ms;
+  --dur-short: 240ms;
+  --dur-long: 420ms;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-  background-color: var(--bg-dark);
-  color: var(--text-paper);
-  font-family: var(--font-sans);
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body-stack);
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-paper);
+  overflow-x: clip;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body-stack);
   position: relative;
+  min-height: 100dvh;
 }
 
-/* Display & Headings Font: Bricolage Grotesque */
+/* ================================================================
+   CUSTOM GLASS CURSOR — HIDE DUPLICATE NATIVE CURSOR SAFELY
+   ================================================================ */
+html[data-custom-cursor="active"],
+html[data-custom-cursor="active"] body,
+html[data-custom-cursor="active"] a,
+html[data-custom-cursor="active"] button,
+html[data-custom-cursor="active"] summary,
+html[data-custom-cursor="active"] [role="button"],
+html[data-custom-cursor="active"] [role="tab"],
+html[data-custom-cursor="active"] * {
+  cursor: none !important;
+}
+
+html[data-custom-cursor="active"] input,
+html[data-custom-cursor="active"] textarea,
+html[data-custom-cursor="active"] [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.glass-cursor-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+  z-index: 900;
+  background: radial-gradient(
+    circle at 32% 28%,
+    var(--cursor-core) 0%,
+    var(--cursor-fill) 34%,
+    oklch(62% 0.09 152 / 0.10) 100%
+  );
+  backdrop-filter: blur(6px) saturate(160%);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+  border: 1px solid var(--cursor-rim);
+  box-shadow:
+    inset 0 1px 2px var(--glass-inner-top),
+    inset 0 -1px 2px var(--irid-amber),
+    0 4px 14px -2px var(--glass-shadow-depth);
+  opacity: 0;
+  transition:
+    opacity var(--dur-micro) var(--ease-out),
+    width var(--dur-short) var(--ease-out),
+    height var(--dur-short) var(--ease-out),
+    margin var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+  will-change: transform;
+}
+
+.glass-cursor-orb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  margin-top: -2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--cursor-core);
+  box-shadow: 0 0 6px var(--irid-amber);
+}
+
+.glass-cursor-orb[data-visible="true"] {
+  opacity: 1;
+}
+
+.glass-cursor-orb[data-interactive="true"] {
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    var(--irid-hot) 0%,
+    var(--cursor-fill-active) 42%,
+    oklch(62% 0.10 150 / 0.16) 100%
+  );
+  border-color: var(--cursor-rim-active);
+  box-shadow:
+    inset 0 1px 2px var(--glass-inner-top),
+    inset 0 -1px 2px var(--irid-copper),
+    0 0 18px -2px var(--glass-shadow-warm);
+}
+
+/* ================================================================
+   TYPOGRAPHY & RESTORED SUNSET NAME GRADIENT
+   ================================================================ */
+h1,
+h2,
+h3,
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display-stack);
+  font-synthesis: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
-/* Atmospheric Gradient Fade for Hero Name */
-.text-atmospheric-fade {
-  background: linear-gradient(100deg, #F7F4EE 35%, #F4A261 70%, rgba(224, 90, 71, 0.65) 100%);
+p {
+  text-wrap: pretty;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restored sunset gradient across "Krishna": ivory -> peach -> amber -> copper */
+.text-sunset-krishna {
+  background: linear-gradient(
+    96deg,
+    var(--color-sunset-ivory) 0%,
+    var(--color-sunset-ivory) 38%,
+    var(--color-sunset-peach) 58%,
+    var(--color-sunset-amber) 78%,
+    var(--color-sunset-copper) 100%
+  );
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Body & UI Font: Instrument Sans */
-.font-cozy {
-  font-family: var(--font-sans), system-ui, sans-serif;
+/* High-contrast instant keyboard focus ring */
+:where(a[href], button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  transition: none;
 }
 
-/* Monospace Font: JetBrains Mono */
-.font-mono {
-  font-family: var(--font-mono), monospace;
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 950;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform var(--dur-micro) var(--ease-out);
 }
 
-/* Subtle Cinematic 35mm Film Grain (Camouflages compression & softens transitions) */
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ================================================================
+   APPLE-INSPIRED FROSTED LIQUID GLASS + ENVIRONMENTAL IRIDESCENCE
+   ================================================================ */
+.liquid-glass {
+  --mx: 50%;
+  --my: 0%;
+  --glass-active: 0;
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      148deg,
+      oklch(96% 0.018 78 / 0.05) 0%,
+      var(--glass-bg-card-tint) 28%,
+      var(--glass-bg-card) 68%,
+      oklch(13% 0.018 152 / 0.36) 100%
+    );
+  backdrop-filter: blur(26px) saturate(140%) brightness(1.01);
+  -webkit-backdrop-filter: blur(26px) saturate(140%) brightness(1.01);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner-top),
+    inset 0 -1px 0 var(--glass-inner-bottom),
+    inset 1px 0 0 var(--glass-inner-left),
+    inset -1px 0 0 var(--glass-inner-right),
+    0 22px 48px -18px var(--glass-shadow-depth);
+  transition:
+    transform var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+/* Whisper-thin full-perimeter environmental iridescent rim + pointer-intensified refraction */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(
+      240px circle at var(--mx) var(--my),
+      var(--irid-hot) 0%,
+      var(--irid-hot-amber) 34%,
+      transparent 72%
+    ),
+    conic-gradient(
+      from 215deg at 50% 50%,
+      var(--irid-champagne) 0deg,
+      var(--irid-amber) 58deg,
+      var(--irid-copper) 118deg,
+      var(--irid-moss) 186deg,
+      var(--irid-teal) 248deg,
+      var(--irid-soft) 304deg,
+      var(--irid-champagne) 360deg
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: calc(0.58 + var(--glass-active) * 0.28);
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+/* Pointer-responsive directional liquid sheen across the glass interior */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    var(--pointer-sheen-core) 0%,
+    var(--pointer-sheen-amber) 36%,
+    var(--pointer-sheen-moss) 64%,
+    transparent 80%
+  );
+  opacity: var(--glass-active);
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 3;
+}
+
+.liquid-glass-interactive:hover {
+  box-shadow:
+    inset 0 1px 0 var(--irid-champagne),
+    inset 0 -1px 0 var(--irid-moss),
+    0 24px 52px -18px var(--glass-shadow-depth),
+    0 0 22px -12px var(--glass-shadow-warm);
+  transform: translateY(-1px);
+}
+
+/* Floating Liquid Glass Navbar */
+.nav-pill {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    135deg,
+    oklch(96% 0.018 78 / 0.05) 0%,
+    var(--glass-bg-nav) 45%,
+    oklch(13% 0.016 70 / 0.44) 100%
+  );
+  backdrop-filter: blur(28px) saturate(145%) brightness(1.01);
+  -webkit-backdrop-filter: blur(28px) saturate(145%) brightness(1.01);
+}
+
+.nav-pill-scrolled {
+  background: linear-gradient(
+    135deg,
+    oklch(96% 0.025 78 / 0.10) 0%,
+    var(--glass-bg-nav-scrolled) 50%,
+    oklch(16% 0.026 66 / 0.48) 100%
+  );
+}
+
+.nav-mobile-drawer {
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    155deg,
+    oklch(16% 0.022 146 / 0.72),
+    oklch(14% 0.020 70 / 0.66)
+  );
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+/* Nav links */
+.nav-link-item {
+  color: var(--color-ink-soft);
+  border: 1px solid transparent;
+  transition:
+    color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+}
+
+.nav-link-item:hover {
+  color: var(--color-ink);
+  background: linear-gradient(
+    135deg,
+    oklch(82% 0.13 58 / 0.16),
+    oklch(62% 0.09 150 / 0.14)
+  );
+  border-color: var(--irid-amber);
+  box-shadow: inset 0 1px 0 var(--glass-inner-top);
+}
+
+.nav-link-item[aria-current="location"] {
+  color: var(--color-accent);
+  background: linear-gradient(
+    135deg,
+    oklch(80% 0.135 58 / 0.20),
+    oklch(66% 0.12 40 / 0.14)
+  );
+  border-color: var(--color-accent-border);
+  box-shadow: inset 0 1px 0 var(--glass-inner-top);
+}
+
+/* Integrated frosted liquid glass Resume button */
+.nav-resume-btn {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    135deg,
+    oklch(82% 0.13 58 / 0.18),
+    oklch(22% 0.028 148 / 0.36)
+  );
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  color: var(--color-ink);
+  transition:
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+}
+
+.nav-resume-btn:hover {
+  color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 var(--irid-champagne),
+    0 8px 22px -6px var(--glass-shadow-warm);
+}
+
+.nav-resume-btn:active {
+  transform: scale(0.975);
+}
+
+/* Primary Illuminated Sunset Glass Button */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-hover) 0%,
+    var(--color-accent) 58%,
+    var(--color-accent-warm) 100%
+  );
+  color: var(--color-accent-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 oklch(98% 0.03 74 / 0.55),
+    inset 0 -1px 0 oklch(45% 0.12 36 / 0.35),
+    0 10px 26px -8px var(--glass-shadow-warm);
+  transition:
+    filter var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 oklch(98% 0.03 74 / 0.72),
+    0 14px 32px -8px oklch(76% 0.14 50 / 0.34);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.975);
+}
+
+/* Secondary Frosted Liquid Glass Button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.4rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    140deg,
+    oklch(96% 0.025 78 / 0.10) 0%,
+    var(--glass-bg-control) 55%,
+    oklch(22% 0.032 148 / 0.32) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(
+    140deg,
+    oklch(82% 0.13 58 / 0.22) 0%,
+    var(--glass-bg-control-hover) 55%,
+    oklch(26% 0.045 148 / 0.34) 100%
+  );
+  color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 var(--irid-champagne),
+    0 10px 24px -8px var(--glass-shadow-warm);
+}
+
+.btn-secondary:active {
+  transform: scale(0.975);
+}
+
+/* Circular Frosted Liquid Glass Icon Button */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.875rem;
+  min-height: 2.875rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    140deg,
+    oklch(96% 0.025 78 / 0.10) 0%,
+    var(--glass-bg-control) 60%,
+    oklch(22% 0.032 148 / 0.30) 100%
+  );
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  color: var(--color-ink-soft);
+  transition:
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+}
+
+.btn-icon:hover {
+  color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 var(--irid-champagne),
+    0 8px 22px -6px var(--glass-shadow-warm);
+}
+
+.btn-icon:active {
+  transform: scale(0.96);
+}
+
+/* Translucent Environmental Glass Chip / Tag */
+.glass-chip {
+  background: linear-gradient(
+    140deg,
+    oklch(96% 0.015 78 / 0.05),
+    var(--glass-bg-chip)
+  );
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid oklch(94% 0.016 78 / 0.10);
+  border-top-color: oklch(96% 0.020 72 / 0.15);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-soft);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.glass-chip:hover {
+  background: linear-gradient(
+    135deg,
+    oklch(80% 0.11 58 / 0.16),
+    oklch(56% 0.075 150 / 0.14)
+  );
+  border-color: var(--irid-amber);
+  color: var(--color-ink);
+  box-shadow: inset 0 1px 0 var(--glass-inner-top);
+  transform: translateY(-1px);
+}
+
+/* Inner nested translucent well (lighter, avoids heavy overlapping backdrop filters) */
+.glass-inset-panel {
+  background: linear-gradient(
+    145deg,
+    oklch(10% 0.016 148 / 0.42),
+    oklch(14% 0.020 144 / 0.30)
+  );
+  border: 1px solid oklch(95% 0.02 80 / 0.14);
+  border-top-color: oklch(95% 0.03 74 / 0.22);
+  border-radius: 0.875rem;
+}
+
+/* Translucent frosted modal surface (higher contrast for dense resume reading) */
+.glass-modal-surface {
+  background: linear-gradient(
+    155deg,
+    var(--glass-bg-modal),
+    oklch(12% 0.016 146 / 0.90)
+  );
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-radius: var(--radius-card);
+}
+
+/* Translucent frosted footer connected to the continuous background */
+.glass-footer-bar {
+  background: linear-gradient(
+    180deg,
+    var(--glass-bg-footer) 0%,
+    oklch(10% 0.015 148 / 0.62) 100%
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border-top: 1px solid var(--irid-soft);
+  box-shadow: inset 0 1px 0 var(--glass-inner-top);
+}
+
+.glass-row-link {
+  transition:
+    color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.glass-row-link:hover {
+  background: linear-gradient(
+    90deg,
+    oklch(80% 0.135 58 / 0.16),
+    oklch(62% 0.09 150 / 0.08) 70%,
+    transparent 100%
+  );
+  color: var(--color-accent);
+}
+
+/* Complete interactive disabled state */
+:where(button, .btn-primary, .btn-secondary, .btn-icon):disabled,
+:where(button, .btn-primary, .btn-secondary, .btn-icon)[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Graceful fallback where backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  .nav-pill,
+  .nav-mobile-drawer,
+  .btn-secondary,
+  .btn-icon,
+  .glass-footer-bar {
+    background: var(--glass-bg-fallback);
+  }
+}
+
+/* ================================================================
+   CONTINUOUS VIEWPORT-FIXED BOTANICAL ENVIRONMENT VEILS
+   ================================================================ */
+.bg-veil-charcoal {
+  background-color: var(--veil-charcoal);
+}
+
+.bg-veil-directional {
+  background: linear-gradient(
+    102deg,
+    var(--veil-left) 0%,
+    var(--veil-mid) 52%,
+    var(--veil-right) 100%
+  );
+}
+
+.bg-veil-vertical {
+  background: linear-gradient(
+    to bottom,
+    var(--veil-top) 0%,
+    transparent 34%,
+    transparent 74%,
+    var(--veil-bottom) 100%
+  );
+}
+
+.bg-sun-bloom {
+  background: radial-gradient(
+    ellipse 54% 48% at 76% 22%,
+    var(--bloom-sun) 0%,
+    var(--bloom-sun-mid) 42%,
+    transparent 74%
+  );
+}
+
+/* Subtle section atmospheric tint (never opaque, keeps greenhouse perceptible) */
+.section-band-soft {
+  background: linear-gradient(
+    180deg,
+    oklch(10% 0.015 148 / 0.12) 0%,
+    oklch(10% 0.015 148 / 0.24) 50%,
+    oklch(10% 0.015 148 / 0.12) 100%
+  );
+}
+
+/* Fine 35mm film grain over continuous backdrop */
 .film-grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 2;
   opacity: 0.038;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.90' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Outer Unified Glass Navbar Container */
-.outer-glass-navbar {
-  background: rgba(8, 14, 10, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top-color: rgba(255, 255, 255, 0.28);
-  border-radius: 9999px;
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform: translateZ(0);
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-ink);
 }
 
-/* Physical Glass Sliding Hover Capsule */
-.hover-glass-capsule {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(244, 162, 97, 0.09));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-top-color: rgba(255, 255, 255, 0.38);
-  border-left-color: rgba(244, 162, 97, 0.35);
-  border-radius: 9999px;
-  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* 3D Physical Glass Plane (Warm Smoked Architectural Espresso Glass) */
-.glass-3d-plane {
-  background: rgba(18, 16, 13, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(244, 162, 97, 0.22);
-  border-top-color: rgba(244, 162, 97, 0.28);
-  border-left-color: rgba(244, 162, 97, 0.25);
-  border-radius: 1.5rem;
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(244, 162, 97, 0.15);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-.glass-3d-plane:hover {
-  background: rgba(22, 19, 15, 0.65);
-  border-color: rgba(244, 162, 97, 0.35);
-  border-top-color: rgba(244, 162, 97, 0.45);
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.55), 0 0 16px 1px rgba(244, 162, 97, 0.08), inset 0 1px 0 0 rgba(244, 162, 97, 0.22);
-}
-
-/* Apple-Style Glass Pill */
-.glass-pill-apple {
-  background: rgba(22, 19, 15, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(244, 162, 97, 0.22);
-  border-top-color: rgba(244, 162, 97, 0.30);
-  border-radius: 9999px;
-  color: #F7F4EE;
-  transition: all 0.25s ease;
-}
-
-.glass-pill-apple:hover {
-  background: rgba(26, 22, 17, 0.60);
-  border-color: rgba(244, 162, 97, 0.40);
-  color: #F4A261;
-}
-
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070E09;
+  background: var(--color-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 162, 97, 0.3);
-  border-radius: 4px;
+  background: var(--color-scrollbar-thumb);
+  border-radius: var(--radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 162, 97, 0.6);
+  background: var(--color-scrollbar-thumb-hover);
 }
 
-/* Selection Color */
-::selection {
-  background-color: rgba(244, 162, 97, 0.35);
-  color: #F7F4EE;
-}
+/* Mobile & low-power optimization: lighter blur radius, disable pointer sheen overhead */
+@media (hover: none), (pointer: coarse) {
+  .liquid-glass {
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+  }
 
-/* Premium SK Loader Bloom Animation */
-@keyframes skBloom {
-  0% {
-    transform: scale(0.94);
-    opacity: 0.8;
-    box-shadow: 0 0 20px rgba(244, 162, 97, 0.2);
+  .liquid-glass::after {
+    display: none;
   }
-  50% {
-    transform: scale(1.03);
-    opacity: 1;
-    box-shadow: 0 0 45px rgba(244, 162, 97, 0.45);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-    box-shadow: 0 0 30px rgba(244, 162, 97, 0.3);
+
+  .glass-cursor-orb {
+    display: none;
   }
 }
 
-.animate-sk-bloom {
-  animation: skBloom 1.8s ease-in-out infinite alternate;
-}
-
-/* Reduced Motion Respect */
+/* Respect reduced motion cleanly */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
-  .animate-sk-bloom {
-    animation: none !important;
+
+  .liquid-glass,
+  .liquid-glass::before,
+  .liquid-glass::after,
+  .btn-primary,
+  .btn-secondary,
+  .btn-icon,
+  .nav-pill,
+  .nav-link-item,
+  .nav-resume-btn,
+  .glass-chip,
+  .skip-link {
+    transition-duration: 0.01ms;
+    transform: none;
+  }
+
+  .glass-cursor-orb {
+    display: none;
   }
 }

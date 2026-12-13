@@ -1,49 +1,70 @@
+import Image from "next/image";
+import { SITE_CONFIG } from "@/data/portfolio";
+
 export default function Footer() {
   return (
-    <footer className="py-12 border-t border-white/10 relative z-10 bg-botanica-950/60 backdrop-blur-lg">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
-        
-        {/* Left Branding */}
-        <div className="space-y-1 text-center md:text-left">
-          <span className="font-sans font-bold tracking-widest text-xs uppercase text-paper-50">
-            SAI KRISHNA PAILA
-          </span>
-          <p className="text-xs font-mono text-golden-400">
-            Computer Science Student · Data Science
-          </p>
+    <footer className="py-10 relative z-10 glass-footer-bar">
+      <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex items-center gap-4">
+          <div className="relative h-7 w-11 shrink-0">
+            <Image
+              src="/sk-logo.png"
+              alt=""
+              fill
+              sizes="44px"
+              className="object-contain object-left"
+            />
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-ink">{SITE_CONFIG.name}</p>
+            <p className="text-sm text-ink-muted">
+              Software Engineer, Full-Stack Development & AI Automation
+            </p>
+          </div>
         </div>
 
-        {/* Center Links */}
-        <div className="flex items-center gap-6 text-xs font-mono text-paper-300">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
           <a
-            href="https://github.com/saikrishnapaila28"
+            href="#work"
+            className="nav-link-item px-3 py-1.5 rounded-full whitespace-nowrap"
+          >
+            Work
+          </a>
+          <a
+            href="#experience"
+            className="nav-link-item px-3 py-1.5 rounded-full whitespace-nowrap"
+          >
+            Experience
+          </a>
+          <a
+            href={SITE_CONFIG.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-golden-400 transition-colors"
+            className="nav-link-item px-3 py-1.5 rounded-full whitespace-nowrap"
+          >
+            Resume PDF
+          </a>
+          <a
+            href={SITE_CONFIG.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link-item px-3 py-1.5 rounded-full whitespace-nowrap"
           >
             GitHub
           </a>
           <a
-            href="https://www.linkedin.com/in/saikrishnapaila"
+            href={SITE_CONFIG.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-golden-400 transition-colors"
+            className="nav-link-item px-3 py-1.5 rounded-full whitespace-nowrap"
           >
             LinkedIn
           </a>
-          <a
-            href="mailto:saikrishnapaila28@gmail.com"
-            className="hover:text-golden-400 transition-colors"
-          >
-            Email
-          </a>
-        </div>
+        </nav>
 
-        {/* Right Copyright */}
-        <div className="text-xs font-mono text-paper-400 text-center md:text-right">
-          <span>© 2026 Sai Krishna Paila</span>
-        </div>
-
+        <p className="text-sm text-ink-muted whitespace-nowrap">
+          © 2026 {SITE_CONFIG.name}
+        </p>
       </div>
     </footer>
   );

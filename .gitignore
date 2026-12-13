@@ -29,6 +29,7 @@ next-env.d.ts
 # vercel & netlify
 .vercel
 .netlify
+.hallmark/
 
 # IDEs & OS
 .DS_Store

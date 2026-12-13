@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
-import { X, Download, FileText, ExternalLink, MapPin, Mail, Github, Linkedin } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { X, Download, FileText, ExternalLink } from "lucide-react";
+import {
+  EDUCATION,
+  EXPERIENCES,
+  PROJECTS,
+  SITE_CONFIG,
+  SKILL_CATEGORIES,
+} from "@/data/portfolio";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,237 +16,198 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
+    if (!isOpen) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
       }
     };
 
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
-
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus();
     };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-4xl max-h-[92vh] sm:max-h-[90vh] glass-3d-plane overflow-hidden flex flex-col border border-white/20 shadow-2xl bg-botanica-950/95 text-paper-50">
-        
-        {/* Modal Header Bar - Always Visible */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/15 bg-white/5 font-cozy shrink-0">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0 pr-2">
-            <FileText className="w-5 h-5 text-golden-400 shrink-0" />
-            <span className="text-xs sm:text-sm font-semibold tracking-wide text-paper-50 truncate">
-              Sai_Krishna_Paila_Resume.pdf
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-[400] flex items-center justify-center p-3 sm:p-6 md:p-10 bg-paper/75 backdrop-blur-md"
+    >
+      <div className="relative w-full max-w-4xl max-h-[90dvh] liquid-glass glass-modal-surface overflow-hidden flex flex-col text-ink">
+        {/* Header bar */}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-rule bg-paper-2 shrink-0 gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <FileText className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+            <span className="text-sm font-medium text-ink truncate font-mono-tech">
+              {SITE_CONFIG.resumeFileName}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <a
-              href="/resume.pdf"
-              download="Sai_Krishna_Paila_Resume.pdf"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-golden-500 text-botanica-950 font-bold text-xs rounded-full hover:bg-golden-400 transition-all shadow-sm shrink-0"
+              href={SITE_CONFIG.resumePath}
+              download={SITE_CONFIG.resumeFileName}
+              className="btn-primary text-sm min-h-[2.5rem] px-4"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Download PDF</span>
               <span className="sm:hidden">PDF</span>
             </a>
 
-            {/* Clear 44x44px Touch Target Close Button */}
             <button
+              ref={closeBtnRef}
+              type="button"
               onClick={onClose}
-              className="w-11 h-11 flex items-center justify-center text-paper-200 hover:text-paper-50 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-full transition-all shrink-0 focus:outline-none focus:ring-2 focus:ring-golden-400"
-              aria-label="Close Resume Modal"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-paper-3 border border-rule text-ink-soft hover:text-ink hover:border-accent-border transition-colors duration-150 shrink-0"
+              aria-label="Close resume preview"
             >
-              <X className="w-5.5 h-5.5 text-paper-100" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Modal Document Body */}
-        <div className="p-5 sm:p-10 overflow-y-auto space-y-8 font-cozy">
-          
-          {/* Header Identity */}
-          <div className="border-b border-white/15 pb-6 space-y-3">
-            <h1 className="text-3xl sm:text-4xl font-display font-semibold text-paper-50">
-              Sai Krishna Paila
+        {/* Document Body */}
+        <div className="p-5 sm:p-10 overflow-y-auto space-y-8">
+          <div className="border-b border-rule pb-6 space-y-2.5">
+            <h1
+              id="resume-modal-title"
+              className="text-3xl sm:text-4xl font-display font-semibold text-ink"
+            >
+              {SITE_CONFIG.name}
             </h1>
-            <p className="text-base text-golden-400 font-medium">
-              Computer Science Student · Data Science
+            <p className="text-base text-accent font-medium">
+              {SITE_CONFIG.role}
             </p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-paper-300 pt-1">
-              <span className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-golden-400" />
-                New Delhi, India
-              </span>
-              <span>·</span>
-              <span className="flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-golden-400" />
-                saikrishnapaila28@gmail.com
-              </span>
-              <span>·</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted pt-1">
+              <span>{SITE_CONFIG.location}</span>
               <a
-                href="https://github.com/saikrishnapaila28"
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="hover:text-accent transition-colors duration-150"
+              >
+                {SITE_CONFIG.email}
+              </a>
+              <a
+                href={SITE_CONFIG.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 hover:text-golden-400 transition-colors"
+                className="hover:text-accent transition-colors duration-150"
               >
-                <Github className="w-3.5 h-3.5 text-golden-400" />
                 github.com/saikrishnapaila28
               </a>
-              <span>·</span>
               <a
-                href="https://www.linkedin.com/in/saikrishnapaila"
+                href={SITE_CONFIG.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 hover:text-golden-400 transition-colors"
+                className="hover:text-accent transition-colors duration-150"
               >
-                <Linkedin className="w-3.5 h-3.5 text-golden-400" />
                 linkedin.com/in/saikrishnapaila
               </a>
             </div>
           </div>
 
-          {/* Profile Statement */}
           <div className="space-y-2">
-            <h2 className="text-xs font-semibold text-golden-400 uppercase tracking-widest">
-              PROFILE
+            <h2 className="text-sm font-semibold text-accent">
+              Professional summary
             </h2>
-            <p className="text-sm text-paper-200/90 leading-relaxed">
-              Computer Science student specializing in Data Science at IILM University with practical experience in web development, SEO, website maintenance and deployment. Interested in building useful digital experiences while exploring creative work through music, photography, writing and art.
+            <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
+              B.Tech Computer Science (Data Science) student and software engineer with hands-on experience in full-stack web development, SEO, cloud deployment and AI-assisted video automation. Builds reusable production workflows, containerized applications and applied machine-learning prototypes.
             </p>
           </div>
 
-          {/* Experience */}
           <div className="space-y-4">
-            <h2 className="text-xs font-semibold text-golden-400 uppercase tracking-widest">
-              EXPERIENCE
-            </h2>
+            <h2 className="text-sm font-semibold text-accent">Experience</h2>
+            <div className="space-y-5">
+              {EXPERIENCES.map((exp) => (
+                <div key={exp.company} className="space-y-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm sm:text-base">
+                    <span className="font-semibold text-ink">
+                      {exp.company}, {exp.role}
+                    </span>
+                    <span className="text-sm text-ink-muted">{exp.period}</span>
+                  </div>
+                  <ul className="list-disc list-inside text-sm text-ink-soft space-y-1">
+                    {exp.contributions.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
 
+          <div className="space-y-4">
+            <h2 className="text-sm font-semibold text-accent">
+              Selected projects
+            </h2>
             <div className="space-y-4">
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-bold text-paper-50">Gridixa</span>
-                  <span className="text-xs text-golden-400 font-medium">2026 – Present</span>
+              {PROJECTS.map((proj) => (
+                <div key={proj.id} className="space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm sm:text-base">
+                    <span className="font-semibold text-ink">
+                      {proj.title}, {proj.subtitle}
+                    </span>
+                    <span className="text-sm text-ink-muted">{proj.period}</span>
+                  </div>
+                  <p className="text-sm text-ink-soft leading-relaxed">
+                    {proj.summary}
+                  </p>
                 </div>
-                <span className="block text-xs font-semibold text-golden-300">Software Engineer</span>
-                <ul className="list-disc list-inside text-xs text-paper-300 space-y-1 pt-1">
-                  <li>Worked on the SEO implementation and optimization of the Gridixa website.</li>
-                  <li>Contributed to the AI Olympiad website with a coworker, including web design and connecting its pages.</li>
-                  <li>Worked with AWS for content deployment and production web workflows.</li>
-                </ul>
-              </div>
-
-              <div className="space-y-1.5 pt-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-bold text-paper-50">TheYouthTalks</span>
-                  <span className="text-xs text-golden-400 font-medium">Oct 2025 – Jan 2026</span>
-                </div>
-                <span className="block text-xs font-semibold text-golden-300">Content Analyst Intern</span>
-                <ul className="list-disc list-inside text-xs text-paper-300 space-y-1 pt-1">
-                  <li>Wrote and edited articles for the organization.</li>
-                  <li>Maintained the website and handled content-related updates.</li>
-                  <li>Applied MERN-stack concepts in a practical working environment.</li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Education */}
-          <div className="space-y-3">
-            <h2 className="text-xs font-semibold text-golden-400 uppercase tracking-widest">
-              EDUCATION
-            </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-rule text-sm">
+            <div className="space-y-2">
+              <h2 className="font-semibold text-accent">Technical skills</h2>
+              {SKILL_CATEGORIES.map((cat) => (
+                <p key={cat.title} className="text-ink-soft leading-relaxed">
+                  <strong className="text-ink font-medium">{cat.title}: </strong>
+                  {cat.items.join(", ")}
+                </p>
+              ))}
+            </div>
 
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="font-bold text-paper-50 text-sm block">IILM University, Greater Noida</span>
-                  <span className="text-paper-300">B.Tech — Data Science</span>
-                </div>
-                <span className="text-golden-400 font-medium">2024 – 2028</span>
-              </div>
-
-              <div className="flex items-center justify-between pt-1">
-                <div>
-                  <span className="font-semibold text-paper-100 block">PM SHRI Kendriya Vidyalaya</span>
-                  <span className="text-paper-300">Class XII — 66%</span>
-                </div>
-                <span className="text-paper-400">2023 – 2024</span>
-              </div>
-
-              <div className="flex items-center justify-between pt-1">
-                <div>
-                  <span className="font-semibold text-paper-100 block">PM SHRI Kendriya Vidyalaya</span>
-                  <span className="text-paper-300">Class X — 82%</span>
-                </div>
-                <span className="text-paper-400">2021 – 2022</span>
-              </div>
+            <div className="space-y-2">
+              <h2 className="font-semibold text-accent">Education</h2>
+              <p className="font-semibold text-ink">{EDUCATION.institution}</p>
+              <p className="text-ink-soft">{EDUCATION.degree}</p>
+              <p className="text-ink-muted">{EDUCATION.period}</p>
             </div>
           </div>
-
-          {/* Projects */}
-          <div className="space-y-3">
-            <h2 className="text-xs font-semibold text-golden-400 uppercase tracking-widest">
-              PROJECTS
-            </h2>
-
-            <div className="space-y-2.5 text-xs text-paper-300">
-              <div>
-                <span className="font-bold text-paper-50 text-sm block">Gridixa · SEO · Web Development</span>
-                <span>SEO implementation and optimization work for the Gridixa website.</span>
-              </div>
-              <div>
-                <span className="font-bold text-paper-50 text-sm block">AI Olympiad · Web Design · Development · AWS</span>
-                <span>Designed the website with a coworker, connected its pages and integrated AWS for content deployment.</span>
-              </div>
-              <div>
-                <span className="font-bold text-paper-50 text-sm block">Tinder Clone · React Native · Development</span>
-                <span>Tinder-inspired mobile application developed as a learning project; remained in the development phase.</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Technical Skills & Creative */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-xs border-t border-white/15">
-            <div className="space-y-1.5">
-              <h3 className="font-semibold text-golden-400 uppercase tracking-wider">TECHNICAL SKILLS</h3>
-              <p><strong className="text-paper-100">Languages:</strong> C++, Python</p>
-              <p><strong className="text-paper-100">Frontend:</strong> React, Next.js, HTML</p>
-              <p><strong className="text-paper-100">Backend:</strong> Node.js, Express.js, MongoDB</p>
-              <p><strong className="text-paper-100">Cloud / Tools:</strong> AWS, Git, GitHub, VS Code, Figma</p>
-            </div>
-
-            <div className="space-y-1.5">
-              <h3 className="font-semibold text-golden-400 uppercase tracking-wider">CREATIVE INTERESTS</h3>
-              <p className="text-paper-200">Music Composition · Music Production · Audio Engineering · Photography · Writing · Art</p>
-            </div>
-          </div>
-
         </div>
 
-        {/* Modal Footer */}
-        <div className="px-5 sm:px-6 py-4 border-t border-white/15 bg-white/5 flex items-center justify-between text-xs font-cozy text-paper-400 shrink-0">
-          <span className="truncate pr-2">Official CV Document · Sai Krishna Paila</span>
+        {/* Footer */}
+        <div className="px-5 sm:px-6 py-4 border-t border-rule bg-paper-2 flex items-center justify-between gap-4 text-sm text-ink-muted shrink-0">
+          <span className="truncate">Official PDF resume, {SITE_CONFIG.name}</span>
           <a
-            href="/resume.pdf"
+            href={SITE_CONFIG.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-golden-400 hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-accent hover:text-accent-hover underline underline-offset-4 shrink-0 whitespace-nowrap"
           >
-            <span>Open PDF in tab</span>
-            <ExternalLink className="w-3 h-3" />
+            <span>Open PDF in new tab</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
-
       </div>
     </div>
   );
