@@ -148,7 +148,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-paper text-ink min-h-dvh font-sans">
+      <body className="bg-transparent text-ink min-h-dvh font-sans">
         {children}
       </body>
     </html>

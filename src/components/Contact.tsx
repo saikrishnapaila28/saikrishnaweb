@@ -22,11 +22,11 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-rule"
+      className="py-16 sm:py-20 lg:py-24 relative z-10 section-band-soft border-t border-rule"
     >
       <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12">
         <Reveal>
-          <div className="surface-well glass-interactive p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="liquid-glass liquid-glass-interactive p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
               <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink max-w-[18ch]">
                 Let&rsquo;s build something worthwhile together.
@@ -53,7 +53,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="btn-secondary"
+                  className="liquid-glass btn-secondary"
                 >
                   {copied ? (
                     <>
@@ -71,7 +71,7 @@ export default function Contact() {
                 <a
                   href={SITE_CONFIG.resumePath}
                   download={SITE_CONFIG.resumeFileName}
-                  className="btn-secondary"
+                  className="liquid-glass btn-secondary"
                 >
                   <Download className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
                   <span>Download resume</span>

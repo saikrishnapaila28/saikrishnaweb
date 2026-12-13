@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 export default function NotFound() {
   return (
     <main className="min-h-dvh bg-paper text-ink flex items-center justify-center p-6">
-      <div className="surface-well p-8 sm:p-12 max-w-md w-full space-y-6">
+      <div className="liquid-glass p-8 sm:p-12 max-w-md w-full space-y-6">
         <p className="text-sm font-medium text-accent">Error 404</p>
 
         <h1 className="font-display text-4xl font-semibold text-ink">

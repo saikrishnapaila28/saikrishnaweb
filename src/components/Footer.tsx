@@ -3,7 +3,7 @@ import { SITE_CONFIG } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="py-10 border-t border-rule relative z-10 bg-paper">
+    <footer className="py-10 relative z-10 glass-footer-bar">
       <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="relative h-7 w-11 shrink-0">

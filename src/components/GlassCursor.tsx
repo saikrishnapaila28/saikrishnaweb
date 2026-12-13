@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 interface Sparkle {
+  active: boolean;
   x: number;
   y: number;
   vx: number;
@@ -14,14 +15,17 @@ interface Sparkle {
 }
 
 const INTERACTIVE_SELECTOR =
-  'a[href], button, summary, [role="tab"], [role="button"], .glass-interactive, .glass-chip';
+  'a[href], button, summary, [role="tab"], [role="button"], .liquid-glass-interactive, .glass-chip';
+const TEXT_INPUT_SELECTOR = 'input, textarea, [contenteditable="true"]';
 
 const SPARKLE_PALETTE = [
   "rgba(244, 162, 97, ", // Warm amber
-  "rgba(232, 180, 128, ", // Soft champagne gold
-  "rgba(247, 244, 238, ", // Warm ivory highlight
-  "rgba(136, 182, 148, ", // Botanical moss
+  "rgba(224, 122, 95, ", // Sunset copper
+  "rgba(126, 178, 138, ", // Botanical moss green
+  "rgba(247, 240, 228, ", // Champagne ivory highlight
 ];
+
+const POOL_SIZE = 20;
 
 export default function GlassCursor() {
   const orbRef = useRef<HTMLDivElement | null>(null);
@@ -42,22 +46,45 @@ export default function GlassCursor() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const root = document.documentElement;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
+    let pointerX = -100;
+    let pointerY = -100;
     let lastEmitX = -100;
     let lastEmitY = -100;
     let visible = false;
     let interactive = false;
+    let overTextInput = false;
     let pressed = false;
     let rafId = 0;
     let running = false;
 
-    const sparkles: Sparkle[] = [];
+    // Pre-allocated sparkle pool (zero GC churn)
+    const pool: Sparkle[] = Array.from({ length: POOL_SIZE }, () => ({
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      size: 1,
+      alpha: 0,
+      decay: 0.03,
+      color: SPARKLE_PALETTE[0],
+    }));
+
+    const enableCustomCursor = () => {
+      if (!overTextInput) {
+        root.setAttribute("data-custom-cursor", "active");
+      }
+    };
+
+    const disableCustomCursor = () => {
+      root.removeAttribute("data-custom-cursor");
+      visible = false;
+      orb.dataset.visible = "false";
+    };
 
     const resize = () => {
       width = canvas.width = window.innerWidth;
@@ -65,128 +92,137 @@ export default function GlassCursor() {
     };
 
     const spawnSparkle = (x: number, y: number) => {
-      if (sparkles.length >= 24) return;
+      const slot = pool.find((p) => !p.active);
+      if (!slot) return;
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 0.45 + 0.15;
-      sparkles.push({
-        x: x + (Math.random() - 0.5) * 8,
-        y: y + (Math.random() - 0.5) * 8,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 0.18,
-        size: Math.random() * 1.4 + 0.85,
-        alpha: Math.random() * 0.35 + 0.42,
-        decay: Math.random() * 0.018 + 0.018,
-        color:
-          SPARKLE_PALETTE[Math.floor(Math.random() * SPARKLE_PALETTE.length)],
-      });
+      const speed = Math.random() * 0.55 + 0.15;
+      slot.active = true;
+      slot.x = x + (Math.random() - 0.5) * 7;
+      slot.y = y + (Math.random() - 0.5) * 7;
+      slot.vx = Math.cos(angle) * speed;
+      slot.vy = Math.sin(angle) * speed - 0.2;
+      slot.size = Math.random() * 1.25 + 0.75;
+      slot.alpha = Math.random() * 0.35 + 0.45;
+      slot.decay = Math.random() * 0.025 + 0.026;
+      slot.color =
+        SPARKLE_PALETTE[Math.floor(Math.random() * SPARKLE_PALETTE.length)];
     };
 
-    const tick = () => {
-      const dx = targetX - currentX;
-      const dy = targetY - currentY;
-      currentX += dx * 0.22;
-      currentY += dy * 0.22;
-
-      const scale = pressed ? 0.88 : interactive ? 1.45 : 1;
-      orb.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) scale(${scale})`;
+    const renderFrame = () => {
+      // Immediate, zero-lag centering directly on the real pointer coordinates
+      const scale = pressed ? 0.84 : 1;
+      orb.style.transform = `translate3d(${pointerX.toFixed(1)}px, ${pointerY.toFixed(1)}px, 0) scale(${scale})`;
 
       ctx.clearRect(0, 0, width, height);
+      let activeCount = 0;
 
-      for (let i = sparkles.length - 1; i >= 0; i--) {
-        const s = sparkles[i];
+      for (let i = 0; i < POOL_SIZE; i++) {
+        const s = pool[i];
+        if (!s.active) continue;
+
         s.x += s.vx;
         s.y += s.vy;
         s.alpha -= s.decay;
 
         if (s.alpha <= 0.02) {
-          sparkles.splice(i, 1);
+          s.active = false;
           continue;
         }
 
-        // Soft ambient halo
+        activeCount++;
+
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = `${s.color}${(s.alpha * 0.24).toFixed(3)})`;
+        ctx.arc(s.x, s.y, s.size * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = `${s.color}${(s.alpha * 0.26).toFixed(3)})`;
         ctx.fill();
 
-        // Crisp sparkle core
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         ctx.fillStyle = `${s.color}${s.alpha.toFixed(3)})`;
         ctx.fill();
       }
 
-      const settled =
-        Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2 && sparkles.length === 0;
-
-      if (!settled && visible) {
-        rafId = window.requestAnimationFrame(tick);
+      if (activeCount > 0) {
+        rafId = window.requestAnimationFrame(renderFrame);
       } else {
         running = false;
       }
     };
 
-    const ensureRunning = () => {
+    const scheduleFrame = () => {
       if (!running) {
         running = true;
-        rafId = window.requestAnimationFrame(tick);
+        rafId = window.requestAnimationFrame(renderFrame);
       }
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      targetX = e.clientX;
-      targetY = e.clientY;
+      if (e.pointerType !== "mouse") {
+        disableCustomCursor();
+        return;
+      }
 
-      if (!visible) {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+
+      const targetEl = e.target as Element | null;
+      const nextText = Boolean(targetEl?.closest(TEXT_INPUT_SELECTOR));
+      if (nextText !== overTextInput) {
+        overTextInput = nextText;
+        if (overTextInput) {
+          root.removeAttribute("data-custom-cursor");
+          orb.dataset.visible = "false";
+        } else {
+          enableCustomCursor();
+          orb.dataset.visible = "true";
+        }
+      }
+
+      if (!visible && !overTextInput) {
         visible = true;
-        currentX = targetX;
-        currentY = targetY;
-        lastEmitX = targetX;
-        lastEmitY = targetY;
+        lastEmitX = pointerX;
+        lastEmitY = pointerY;
+        enableCustomCursor();
         orb.dataset.visible = "true";
       }
 
-      const dist = Math.hypot(targetX - lastEmitX, targetY - lastEmitY);
-      if (dist > 18) {
-        spawnSparkle(targetX, targetY);
-        lastEmitX = targetX;
-        lastEmitY = targetY;
+      const dist = Math.hypot(pointerX - lastEmitX, pointerY - lastEmitY);
+      if (dist > 20 && !overTextInput) {
+        spawnSparkle(pointerX, pointerY);
+        lastEmitX = pointerX;
+        lastEmitY = pointerY;
       }
 
-      const targetEl = e.target as Element | null;
       const nextInteractive = Boolean(targetEl?.closest(INTERACTIVE_SELECTOR));
       if (nextInteractive !== interactive) {
         interactive = nextInteractive;
         orb.dataset.interactive = interactive ? "true" : "false";
       }
 
-      ensureRunning();
+      scheduleFrame();
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || overTextInput) return;
       pressed = true;
       spawnSparkle(e.clientX, e.clientY);
       spawnSparkle(e.clientX, e.clientY);
-      ensureRunning();
+      scheduleFrame();
     };
 
     const handlePointerUp = () => {
       pressed = false;
-      ensureRunning();
+      scheduleFrame();
     };
 
-    const handlePointerLeave = () => {
-      visible = false;
-      orb.dataset.visible = "false";
+    const handleLeave = () => {
+      disableCustomCursor();
     };
 
     const handleMotionChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
-        visible = false;
-        orb.dataset.visible = "false";
-        sparkles.length = 0;
+        disableCustomCursor();
+        for (let i = 0; i < POOL_SIZE; i++) pool[i].active = false;
         ctx.clearRect(0, 0, width, height);
         window.cancelAnimationFrame(rafId);
         running = false;
@@ -196,16 +232,19 @@ export default function GlassCursor() {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     window.addEventListener("pointerup", handlePointerUp, { passive: true });
-    document.addEventListener("mouseleave", handlePointerLeave);
+    document.addEventListener("mouseleave", handleLeave);
+    window.addEventListener("blur", handleLeave);
     window.addEventListener("resize", resize, { passive: true });
     reducedMotion.addEventListener("change", handleMotionChange);
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      disableCustomCursor();
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerUp);
-      document.removeEventListener("mouseleave", handlePointerLeave);
+      document.removeEventListener("mouseleave", handleLeave);
+      window.removeEventListener("blur", handleLeave);
       window.removeEventListener("resize", resize);
       reducedMotion.removeEventListener("change", handleMotionChange);
     };
@@ -216,7 +255,7 @@ export default function GlassCursor() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-[490] w-full h-full"
+        className="fixed inset-0 pointer-events-none z-[890] w-full h-full"
       />
       <div
         ref={orbRef}

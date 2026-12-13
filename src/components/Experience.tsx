@@ -15,7 +15,7 @@ export default function Experience() {
             <h2 className="lg:col-span-5 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink">
               Experience
             </h2>
-            <p className="lg:col-span-7 text-base sm:text-lg text-ink-muted max-w-[54ch] lg:justify-self-end">
+            <p className="lg:col-span-7 text-base sm:text-lg text-ink-soft max-w-[54ch] lg:justify-self-end">
               Hands-on software engineering, SEO performance upgrades, cloud deployment and practical full-stack collaboration.
             </p>
           </div>
@@ -24,7 +24,7 @@ export default function Experience() {
         <div className="space-y-6">
           {EXPERIENCES.map((exp, idx) => (
             <Reveal key={exp.company} delay={idx * 0.06}>
-              <article className="surface-well glass-interactive p-6 sm:p-8 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <article className="liquid-glass liquid-glass-interactive p-6 sm:p-8 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
                 {/* Left column: company, role, dates, verified live links */}
                 <div className="lg:col-span-4 space-y-2.5 lg:border-r lg:border-rule lg:pr-8">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 lg:block">

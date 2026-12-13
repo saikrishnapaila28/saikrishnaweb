@@ -50,7 +50,7 @@ export default function Projects() {
     <section
       id="work"
       tabIndex={-1}
-      className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-rule"
+      className="py-16 sm:py-20 lg:py-24 relative z-10 section-band-soft border-t border-rule"
     >
       <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 space-y-12 lg:space-y-16">
         {/* Section Heading */}
@@ -59,7 +59,7 @@ export default function Projects() {
             <h2 className="lg:col-span-6 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink">
               Selected work
             </h2>
-            <p className="lg:col-span-6 text-base sm:text-lg text-ink-muted max-w-[48ch] lg:justify-self-end">
+            <p className="lg:col-span-6 text-base sm:text-lg text-ink-soft max-w-[48ch] lg:justify-self-end">
               Engineering systems spanning local 3D animation pipelines, containerized backend infrastructure and applied machine-learning research.
             </p>
           </div>
@@ -67,7 +67,7 @@ export default function Projects() {
 
         {/* FLAGSHIP SHOWCASE: Project 01 — Beyond Glyphs */}
         <Reveal>
-          <article className="surface-well glass-interactive p-6 sm:p-8 lg:p-10 space-y-8">
+          <article className="liquid-glass liquid-glass-interactive p-6 sm:p-8 lg:p-10 space-y-8">
             {/* Project header bar */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6 border-b border-rule items-end">
               <div className="lg:col-span-8 space-y-1.5">
@@ -116,7 +116,7 @@ export default function Projects() {
                       className={
                         selected
                           ? "btn-primary min-h-[2.625rem] px-4 text-sm"
-                          : "btn-secondary min-h-[2.625rem] px-4 text-sm"
+                          : "liquid-glass btn-secondary min-h-[2.625rem] px-4 text-sm"
                       }
                     >
                       {tab.label}
@@ -132,8 +132,8 @@ export default function Projects() {
                   role="tabpanel"
                   aria-labelledby="bg-tab-storyboard"
                 >
-                  <figure className="rounded-xl overflow-hidden border border-rule bg-paper">
-                    <div className="relative aspect-[16/9] w-full bg-paper-3">
+                  <figure className="rounded-xl overflow-hidden border border-rule glass-inset-panel">
+                    <div className="relative aspect-[16/9] w-full">
                       <Image
                         src="/projects/beyond-glyphs-storyboard.jpg"
                         alt="Beyond Glyphs eight-shot 9:16 portrait storyboard contact sheet showing camera framing, lens specs, movement and audio cues"
@@ -144,7 +144,7 @@ export default function Projects() {
                         className="object-cover object-top"
                       />
                     </div>
-                    <figcaption className="px-5 py-3.5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-ink-muted bg-paper-2">
+                    <figcaption className="px-5 py-3.5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-ink-soft">
                       <span>
                         Automated previsualization contact sheet rendered directly from the Beyond Glyphs engine (8 vertical 9:16 shots with focal lengths, camera moves and audio cues).
                       </span>
@@ -163,8 +163,8 @@ export default function Projects() {
                   role="tabpanel"
                   aria-labelledby="bg-tab-cast"
                 >
-                  <figure className="rounded-xl overflow-hidden border border-rule bg-paper">
-                    <div className="relative aspect-[16/9] w-full bg-paper-3">
+                  <figure className="rounded-xl overflow-hidden border border-rule glass-inset-panel">
+                    <div className="relative aspect-[16/9] w-full">
                       <Image
                         src="/projects/beyond-glyphs-cast.jpg"
                         alt="Beyond Glyphs reusable character rig lineup showing metric scale references from 0.56 m to 1.98 m"
@@ -175,7 +175,7 @@ export default function Projects() {
                         className="object-cover object-top"
                       />
                     </div>
-                    <figcaption className="px-5 py-3.5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-ink-muted bg-paper-2">
+                    <figcaption className="px-5 py-3.5 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-ink-soft">
                       <span>
                         Locked character rigs and metric height validation sheet shared across recurring episodes for visual continuity.
                       </span>
@@ -193,7 +193,7 @@ export default function Projects() {
                   id="bg-panel-architecture"
                   role="tabpanel"
                   aria-labelledby="bg-tab-architecture"
-                  className="rounded-xl border border-rule bg-paper p-6 sm:p-8"
+                  className="glass-inset-panel p-6 sm:p-8"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-5 border-b border-rule">
                     <h4 className="font-display text-xl font-semibold text-ink">
@@ -215,7 +215,7 @@ export default function Projects() {
                         <p className="text-sm font-semibold text-ink">
                           {stage.name}
                         </p>
-                        <p className="text-sm text-ink-muted leading-relaxed">
+                        <p className="text-sm text-ink-soft leading-relaxed">
                           {stage.detail}
                         </p>
                       </li>
@@ -228,7 +228,7 @@ export default function Projects() {
             {/* Editorial Narrative + Verified Technical Specs */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-2">
               <div className="lg:col-span-7 space-y-5">
-                <p className="text-base sm:text-lg text-ink-soft leading-relaxed max-w-[62ch]">
+                <p className="text-base sm:text-lg text-ink leading-relaxed max-w-[62ch]">
                   {beyondGlyphs.summary}
                 </p>
 
@@ -236,7 +236,7 @@ export default function Projects() {
                   <h4 className="text-sm font-semibold text-ink">
                     Problem addressed
                   </h4>
-                  <p className="text-base text-ink-muted leading-relaxed max-w-[62ch]">
+                  <p className="text-base text-ink-soft leading-relaxed max-w-[62ch]">
                     {beyondGlyphs.problem}
                   </p>
                 </div>
@@ -266,7 +266,7 @@ export default function Projects() {
                       aria-hidden="true"
                     />
                   </summary>
-                  <ul className="mt-3.5 space-y-2 text-sm sm:text-base text-ink-muted leading-relaxed">
+                  <ul className="mt-3.5 space-y-2 text-sm sm:text-base text-ink-soft leading-relaxed">
                     {beyondGlyphs.decisions.map((decision) => (
                       <li key={decision} className="flex items-start gap-3">
                         <span
@@ -324,7 +324,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Project 02: CampxTask */}
           <Reveal className="lg:col-span-7 flex">
-            <article className="surface-well glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-6 w-full">
+            <article className="liquid-glass liquid-glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-6 w-full">
               <div className="space-y-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5 border-b border-rule">
                   <div className="space-y-1">
@@ -345,7 +345,7 @@ export default function Projects() {
                 {/* Verified Local Kubernetes & Docker Topology */}
                 <div
                   aria-label="CampxTask local Kubernetes deployment architecture"
-                  className="rounded-xl bg-paper border border-rule p-4 sm:p-5 space-y-3.5"
+                  className="glass-inset-panel p-4 sm:p-5 space-y-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech text-ink-muted">
                     <span>Local cluster topology</span>
@@ -395,7 +395,7 @@ export default function Projects() {
                       aria-hidden="true"
                     />
                   </summary>
-                  <ul className="mt-3 space-y-2 text-sm text-ink-muted leading-relaxed">
+                  <ul className="mt-3 space-y-2 text-sm text-ink-soft leading-relaxed">
                     {campxTask.decisions.map((decision) => (
                       <li key={decision} className="flex items-start gap-2.5">
                         <span
@@ -426,7 +426,7 @@ export default function Projects() {
                     href={campxTask.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary shrink-0"
+                    className="liquid-glass btn-secondary shrink-0"
                   >
                     <span>{campxTask.repoLabel}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -436,9 +436,9 @@ export default function Projects() {
             </article>
           </Reveal>
 
-          {/* Project 03: UncertaCat (Balanced frosted botanical card, zero fabricated metrics) */}
+          {/* Project 03: UncertaCat */}
           <Reveal className="lg:col-span-5 flex" delay={0.08}>
-            <article className="surface-well glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-6 w-full">
+            <article className="liquid-glass liquid-glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-6 w-full">
               <div className="space-y-5">
                 <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-rule">
                   <div className="space-y-1">
@@ -462,7 +462,7 @@ export default function Projects() {
                   <h4 className="text-sm font-semibold text-ink">
                     Research motivation
                   </h4>
-                  <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                  <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
                     {uncertaCat.problem}
                   </p>
                 </div>

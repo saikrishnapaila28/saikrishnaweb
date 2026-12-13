@@ -12,7 +12,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left column: personal voice, creative identity & currently building */}
           <Reveal className="lg:col-span-7 flex">
-            <div className="surface-well glass-interactive p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-7 w-full">
+            <div className="liquid-glass liquid-glass-interactive p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-7 w-full">
               <div className="space-y-5">
                 <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.06] text-ink">
                   About & creative practice
@@ -29,7 +29,7 @@ export default function About() {
               </div>
 
               {/* Compact verified "Currently building" block */}
-              <div className="rounded-xl bg-paper border border-rule p-5 space-y-1.5">
+              <div className="glass-inset-panel p-5 space-y-1.5">
                 <h3 className="text-sm font-semibold text-accent">
                   Currently building
                 </h3>
@@ -42,7 +42,7 @@ export default function About() {
 
           {/* Right column: Education, creative interests & base */}
           <Reveal className="lg:col-span-5 flex" delay={0.08}>
-            <div className="surface-well glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-6 w-full">
+            <div className="liquid-glass liquid-glass-interactive p-6 sm:p-8 flex flex-col justify-between gap-6 w-full">
               <div className="space-y-6">
                 <div className="space-y-2 pb-6 border-b border-rule">
                   <h3 className="text-sm font-semibold text-accent">Education</h3>

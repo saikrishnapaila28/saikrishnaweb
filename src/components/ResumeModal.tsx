@@ -50,9 +50,9 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[400] flex items-center justify-center p-3 sm:p-6 md:p-10 bg-paper/90"
+      className="fixed inset-0 z-[400] flex items-center justify-center p-3 sm:p-6 md:p-10 bg-paper/75 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-4xl max-h-[90dvh] surface-elevated overflow-hidden flex flex-col text-ink">
+      <div className="relative w-full max-w-4xl max-h-[90dvh] liquid-glass glass-modal-surface overflow-hidden flex flex-col text-ink">
         {/* Header bar */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-rule bg-paper-2 shrink-0 gap-3">
           <div className="flex items-center gap-2.5 min-w-0">

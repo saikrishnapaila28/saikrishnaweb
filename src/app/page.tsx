@@ -1,3 +1,7 @@
+import CinematicBackground from "@/components/CinematicBackground";
+import SynthSparkles from "@/components/SynthSparkles";
+import GlassPointerLight from "@/components/GlassPointerLight";
+import GlassCursor from "@/components/GlassCursor";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
@@ -6,7 +10,6 @@ import Skills from "@/components/Skills";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import GlassCursor from "@/components/GlassCursor";
 import { ResumeProvider } from "@/components/ResumeContext";
 
 export default function Home() {
@@ -16,13 +19,17 @@ export default function Home() {
         Skip to main content
       </a>
 
+      {/* Shared continuous viewport-fixed cinematic botanical environment */}
+      <CinematicBackground />
+      <SynthSparkles />
+
+      {/* Pointer-responsive glass lighting and custom translucent glass cursor */}
+      <GlassPointerLight />
       <GlassCursor />
+
       <Navbar />
 
-      <main
-        id="main-content"
-        className="min-h-dvh relative text-ink bg-paper page-botanical-atmosphere"
-      >
+      <main id="main-content" className="min-h-dvh relative z-10 text-ink">
         <Hero />
         <Projects />
         <Experience />
