@@ -17,20 +17,20 @@ export default function Hero({ onOpenResume }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative min-h-[92dvh] flex items-end md:items-center pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden"
+      className="relative min-h-[80dvh] lg:min-h-[84dvh] flex items-end md:items-center pt-28 pb-12 sm:pt-32 sm:pb-16 overflow-hidden"
     >
       <CinematicBackground />
       <SynthSparkles />
 
       <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           {/* Primary editorial column */}
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-8 space-y-5">
             <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-semibold tracking-[-0.03em] leading-[1.02] text-ink max-w-[16ch]">
               {SITE_CONFIG.name}
             </h1>
 
-            <p className="text-lg sm:text-xl font-medium text-accent max-w-[44ch]">
+            <p className="text-lg sm:text-xl font-medium text-accent max-w-[46ch]">
               {SITE_CONFIG.role}
             </p>
 
@@ -76,22 +76,28 @@ export default function Hero({ onOpenResume }: HeroProps) {
             </div>
           </div>
 
-          {/* Quiet right-side editorial ledger grounded against the sunlit greenhouse */}
+          {/* Integrated frosted botanical glass overview panel */}
           <aside
-            aria-label="Current overview"
-            className="lg:col-span-4 lg:border-l lg:border-rule-strong lg:pl-8 pt-6 lg:pt-0 border-t border-rule lg:border-t-0"
+            aria-label="Profile overview"
+            className="lg:col-span-4 surface-well glass-interactive p-6"
           >
-            <dl className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-5 text-sm">
-              <div>
-                <dt className="text-ink-muted">Current role</dt>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 text-sm">
+              <div className="pb-3.5 border-b border-rule sm:border-b-0 sm:pb-0 lg:border-b lg:pb-3.5">
+                <dt className="text-ink-muted">Focus</dt>
                 <dd className="text-ink font-medium mt-1">
-                  Software Engineer at Gridixa
+                  Full-Stack Web & AI Automation
                 </dd>
               </div>
-              <div>
+              <div className="pb-3.5 border-b border-rule sm:border-b-0 sm:pb-0 lg:border-b lg:pb-3.5">
                 <dt className="text-ink-muted">Flagship build</dt>
                 <dd className="text-ink font-medium mt-1">
                   Beyond Glyphs 3D animation pipeline
+                </dd>
+              </div>
+              <div className="pb-3.5 border-b border-rule sm:border-b-0 sm:pb-0 lg:border-b lg:pb-3.5">
+                <dt className="text-ink-muted">Education</dt>
+                <dd className="text-ink font-medium mt-1">
+                  B.Tech CSE (Data Science), IILM University
                 </dd>
               </div>
               <div>

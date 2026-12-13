@@ -22,20 +22,20 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="py-24 sm:py-32 relative z-10 bg-paper-2 border-t border-rule"
+      className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-rule"
     >
       <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div className="surface-well glass-interactive p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink max-w-[18ch]">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink max-w-[18ch]">
                 Let&rsquo;s build something worthwhile together.
               </h2>
               <p className="text-base sm:text-lg text-ink-soft leading-relaxed max-w-[52ch]">
                 Open to software engineering internships, full-stack product roles, AI automation collaborations and select freelance work.
               </p>
 
-              <div className="pt-3">
+              <div className="pt-2">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
                   className="font-mono-tech text-lg sm:text-2xl text-accent hover:text-accent-hover underline decoration-accent-border underline-offset-8 transition-colors duration-150 break-all"
@@ -44,11 +44,8 @@ export default function Contact() {
                 </a>
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-3.5">
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="btn-primary"
-                >
+              <div className="pt-3 flex flex-wrap items-center gap-3.5">
+                <a href={`mailto:${SITE_CONFIG.email}`} className="btn-primary">
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Send email</span>
                 </a>
@@ -86,7 +83,7 @@ export default function Contact() {
               </span>
             </div>
 
-            <div className="lg:col-span-5 lg:border-l lg:border-rule lg:pl-10 space-y-5">
+            <div className="lg:col-span-5 lg:border-l lg:border-rule lg:pl-10 space-y-4">
               <h3 className="text-sm font-semibold text-ink-muted">
                 Profiles & details
               </h3>
@@ -97,7 +94,7 @@ export default function Contact() {
                     href={SITE_CONFIG.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-4 flex items-center justify-between gap-4 text-ink hover:text-accent transition-colors duration-150"
+                    className="glass-row-link px-3 -mx-3 rounded-lg py-4 flex items-center justify-between gap-4 text-ink"
                   >
                     <span>GitHub</span>
                     <span className="inline-flex items-center gap-1.5 text-sm text-ink-muted">
@@ -111,7 +108,7 @@ export default function Contact() {
                     href={SITE_CONFIG.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-4 flex items-center justify-between gap-4 text-ink hover:text-accent transition-colors duration-150"
+                    className="glass-row-link px-3 -mx-3 rounded-lg py-4 flex items-center justify-between gap-4 text-ink"
                   >
                     <span>LinkedIn</span>
                     <span className="inline-flex items-center gap-1.5 text-sm text-ink-muted">

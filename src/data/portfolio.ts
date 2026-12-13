@@ -34,6 +34,7 @@ export interface ExperienceItem {
 
 export interface SkillCategory {
   title: string;
+  note: string;
   items: string[];
 }
 
@@ -61,7 +62,7 @@ export const PROJECTS: ProjectItem[] = [
     number: "01",
     title: "Beyond Glyphs",
     subtitle: "AI-Assisted Animation Production Engine",
-    period: "2026 to Present",
+    period: "2026 – Present",
     status: "Published episodic animated series",
     summary:
       "A reusable local 3D animation production pipeline built with Remotion, Three.js, React and TypeScript to direct, mix and render episodic vertical animation on a single 6 GB laptop GPU.",
@@ -157,13 +158,13 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     company: "Gridixa",
     role: "Software Engineer",
-    period: "Mar 2026 to Present",
+    period: "Jan 2026 – Nov 2026",
     summary:
-      "Shipping production Next.js web workflows, SEO improvements and platform features across the company site and AI Olympiad.",
+      "Delivered Next.js SEO and performance upgrades, maintained production web workflows, and collaborated on the AI Olympiad platform.",
     contributions: [
       "Implemented SEO and performance improvements for the Gridixa company website using Next.js and maintained production web workflows.",
-      "Collaborated on the AI Olympiad platform with Next.js, Tailwind CSS and Supabase, including page integration and course-day logic.",
-      "Supported AWS content deployment for live web assets and platform updates.",
+      "Collaborated on the AI Olympiad platform using Next.js, Tailwind CSS and Supabase, including page integration and course-day logic.",
+      "Supported AWS content deployment for production web assets and platform updates.",
     ],
     links: [
       { label: "gridixa.in", href: "https://www.gridixa.in" },
@@ -174,11 +175,11 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     company: "TheYouthTalks",
     role: "Content Analyst Intern",
-    period: "Oct 2025 to Jan 2026",
+    period: "Oct 2025 – Jan 2026",
     summary:
       "Combined editorial publishing with hands-on website maintenance and practical MERN-stack web tasks.",
     contributions: [
-      "Wrote and edited published articles while maintaining consistency across web pages.",
+      "Wrote and edited published articles while maintaining consistency across website pages.",
       "Maintained website content and applied MERN-stack concepts to day-to-day web tasks.",
     ],
     stack: ["MERN Stack", "Web Maintenance", "Editorial"],
@@ -188,10 +189,12 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Programming languages",
+    note: "Systems, scripting and typed web development",
     items: ["C++", "Python", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
     title: "Web development and databases",
+    note: "Full-stack interfaces, APIs and persistence",
     items: [
       "React",
       "Next.js",
@@ -205,10 +208,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: "Cloud, DevOps and engineering tools",
+    note: "Containerization, deployment and automated testing",
     items: ["AWS", "Docker", "Kubernetes", "Git", "GitHub", "pytest"],
   },
   {
     title: "AI and creative engineering",
+    note: "Programmatic video, 3D rigs and agent workflows",
     items: [
       "Remotion",
       "Three.js",
@@ -223,7 +228,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const EDUCATION = {
   institution: "IILM University, Greater Noida",
   degree: "B.Tech in Computer Science & Engineering (Data Science)",
-  period: "2024 to 2028 (Expected)",
+  period: "2024 – 2028 (Expected)",
 } as const;
 
 export const CREATIVE_INTERESTS = [

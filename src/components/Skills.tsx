@@ -6,30 +6,39 @@ export default function Skills() {
     <section
       id="skills"
       tabIndex={-1}
-      className="py-24 sm:py-32 relative z-10 bg-paper border-t border-rule"
+      className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-rule"
     >
-      <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 space-y-14">
+      <div className="max-w-container mx-auto px-6 sm:px-8 lg:px-12 space-y-10 lg:space-y-12">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
             <h2 className="lg:col-span-5 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.06] text-ink">
               Technical skills
             </h2>
-            <p className="lg:col-span-7 text-base sm:text-lg text-ink-muted max-w-[48ch] lg:justify-self-end">
-              Core languages, full-stack frameworks, deployment tooling and creative automation technologies used in production.
+            <p className="lg:col-span-7 text-base sm:text-lg text-ink-muted max-w-[50ch] lg:justify-self-end">
+              Core languages, full-stack frameworks, deployment tooling and creative automation technologies used across projects.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {SKILL_CATEGORIES.map((category, idx) => (
-            <Reveal key={category.title} delay={idx * 0.05}>
-              <div className="pt-5 border-t border-rule-strong space-y-4">
-                <h3 className="font-display text-lg font-semibold text-ink">
-                  {category.title}
-                </h3>
-                <ul className="space-y-2.5 text-base text-ink-soft">
+            <Reveal key={category.title} delay={idx * 0.05} className="flex">
+              <div className="surface-well glass-interactive p-6 flex flex-col gap-5 w-full">
+                <div className="space-y-1.5 pb-4 border-b border-rule">
+                  <h3 className="font-display text-lg font-semibold text-ink">
+                    {category.title}
+                  </h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">
+                    {category.note}
+                  </p>
+                </div>
+
+                <ul className="flex flex-wrap gap-2">
                   {category.items.map((skill) => (
-                    <li key={skill} className="leading-snug">
+                    <li
+                      key={skill}
+                      className="glass-chip px-3 py-1.5 text-sm font-medium"
+                    >
                       {skill}
                     </li>
                   ))}

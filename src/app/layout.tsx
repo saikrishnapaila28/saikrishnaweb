@@ -110,11 +110,6 @@ export default function RootLayout({
           addressLocality: "New Delhi",
           addressCountry: "IN",
         },
-        worksFor: {
-          "@type": "Organization",
-          name: "Gridixa",
-          url: "https://www.gridixa.in",
-        },
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: "IILM University, Greater Noida",
