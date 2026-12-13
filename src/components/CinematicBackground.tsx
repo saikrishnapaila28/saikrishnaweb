@@ -10,7 +10,7 @@ export default function CinematicBackground() {
         contain: "strict",
       }}
     >
-      {/* Full-viewport fixed greenhouse photograph preserving native aspect ratio via cover (never stretched to document height) */}
+      {/* Exact native 4K (3840x2176) botanical greenhouse fixed to viewport — zero stretching, zero recompression */}
       <Image
         src="/hero-bg.jpg"
         alt=""
@@ -19,16 +19,13 @@ export default function CinematicBackground() {
         unoptimized
         fetchPriority="high"
         sizes="100vw"
-        className="object-cover object-center md:object-[56%_36%] select-none pointer-events-none"
+        className="object-cover object-[58%_32%] md:object-[50%_35%] select-none pointer-events-none"
       />
 
-      {/* Restrained directional veil protects reading contrast while keeping golden sunlight and foliage vivid behind glass */}
+      {/* Minimal directional reading scrim preserving original golden sunlight and botanical foliage */}
       <div className="absolute inset-0 bg-veil-directional" />
 
-      {/* Fixed warm sunlit greenhouse bloom */}
-      <div className="absolute inset-0 bg-sun-bloom" />
-
-      {/* Subtle top and bottom vignette */}
+      {/* Minimal top and bottom vignette */}
       <div className="absolute inset-0 bg-veil-vertical" />
 
       {/* Ultra-fine 35mm analog grain */}

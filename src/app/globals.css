@@ -77,12 +77,12 @@
   --color-scrollbar-thumb: oklch(78% 0.135 58 / 0.36);
   --color-scrollbar-thumb-hover: oklch(78% 0.135 58 / 0.62);
 
-  /* Continuous Environmental Atmospheric Veils */
-  --veil-left: oklch(10% 0.015 148 / 0.64);
-  --veil-mid: oklch(11% 0.015 148 / 0.34);
-  --veil-right: oklch(11% 0.014 148 / 0.16);
-  --veil-top: oklch(10% 0.014 148 / 0.38);
-  --veil-bottom: oklch(10% 0.015 148 / 0.52);
+  /* Minimal Continuous Environmental Readability Veils */
+  --veil-left: oklch(10% 0.015 148 / 0.44);
+  --veil-mid: oklch(11% 0.015 148 / 0.16);
+  --veil-right: oklch(11% 0.014 148 / 0.05);
+  --veil-top: oklch(10% 0.014 148 / 0.24);
+  --veil-bottom: oklch(10% 0.015 148 / 0.36);
   --bloom-sun: oklch(78% 0.135 58 / 0.18);
   --bloom-sun-mid: oklch(70% 0.135 44 / 0.07);
 
